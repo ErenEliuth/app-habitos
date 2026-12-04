@@ -6,10 +6,10 @@ import { createClient } from '@supabase/supabase-js';
 // Si no están definidas, se usan como respaldo las del bundle.
 const supabaseUrl =
   process.env.EXPO_PUBLIC_SUPABASE_URL ??
-  'https://kyyjuffmqgbuwpdzvuja.supabase.co';
+  'https://thqvbayggitvldsfznrm.supabase.co';
 const supabaseAnonKey =
   process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ??
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt5eWp1ZmZtcWdidXdwZHp2dWphIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYyMTQ5MDYsImV4cCI6MjA5MTc5MDkwNn0.nQ_DfIPc9ETH8r_Y0mr4IZA0vz7DSwp17wx5XnoWh-Y';
+  'sb_publishable_nAu3WPKxOQOj6N7pa3xmAw_95OxmRoW';
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
