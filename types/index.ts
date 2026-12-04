@@ -3,6 +3,8 @@ export type Frequency = {
   days: number[]; // 0=Dom ... 6=Sáb (usado cuando type='weekly')
 };
 
+export type ItemType = 'habit' | 'event';
+
 export type Habit = {
   id: string;
   user_id: string;
@@ -10,6 +12,10 @@ export type Habit = {
   color: string;
   icon: string;
   kind: 'build' | 'quit';
+  item_type: ItemType;
+  start_time: string | null;      // 'HH:MM'
+  duration_min: number | null;
+  category: string | null;        // Trabajo, Estudio, Salud...
   frequency: Frequency;
   goal: number | null;
   goal_unit: string | null;

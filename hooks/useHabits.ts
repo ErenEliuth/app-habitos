@@ -25,16 +25,44 @@ export function useHabits() {
         .order('created_at', { ascending: true });
       if (he) throw he;
 
-      // Crear hábito de bienvenida la primera vez
+      // Crear elementos de bienvenida la primera vez (para no arrancar vacío)
       if ((h?.length ?? 0) === 0) {
-        const { data: created } = await supabase
+        const welcome = [
+          {
+            user_id: user.id, title: 'Trabajo', item_type: 'event', start_time: '09:00',
+            duration_min: 120, category: 'Trabajo', color: '#3B82F6', icon: 'briefcase',
+          },
+          {
+            user_id: user.id, title: 'Estudio', item_type: 'event', start_time: '16:00',
+            duration_min: 90, category: 'Estudio', color: '#8B5CF6', icon: 'school',
+          },
+          {
+            user_id: user.id, title: 'Tomar Agua 💧', item_type: 'habit', start_time: null,
+            duration_min: null, category: 'Salud', color: '#10B981', icon: 'water',
+            goal: 8, goal_unit: 'vasos',
+          },
+          {
+            user_id: user.id, title: 'Leer 10 minutos', item_type: 'habit', start_time: '21:30',
+            duration_min: 15, category: 'Personal', color: '#F59E0B', icon: 'book',
+          },
+        ];
+        const { data: created, error: seedError } = await supabase
           .from('habits')
-          .insert({ user_id: user.id, title: 'Tomar Agua 💧', color: '#3B82F6', icon: 'water' })
-          .select()
-          .single();
-        if (created) {
-          setHabits([created as Habit]);
-          await evaluateAchievements({ habits: [created as Habit], logs: [], xp: profile?.xp ?? 0 });
+          .insert(welcome)
+          .select();
+        if (seedError) {
+          // Si schema_v2.sql no está ejecutado, no se rompe la app:
+          // se avisa y se crea al menos el hábito básico.
+          console.warn('Seed de bienvenida falló (¿schema_v2.sql ejecutado?):', seedError.message);
+          const { data: fallback } = await supabase
+            .from('habits')
+            .insert({ user_id: user.id, title: 'Tomar Agua 💧', color: '#3B82F6', icon: 'water' })
+            .select()
+            .single();
+          if (fallback) setHabits([fallback as Habit]);
+        } else {
+          setHabits((created as Habit[]) ?? []);
+          await evaluateAchievements({ habits: (created as Habit[]) ?? [], logs: [], xp: profile?.xp ?? 0 });
         }
       } else {
         setHabits(h as Habit[]);
@@ -58,32 +86,37 @@ export function useHabits() {
     load();
   }, [load]);
 
-  const toggle = async (habitId: string) => {
-    const today = todayStr();
-    const existing = logs.find((l) => l.habit_id === habitId && l.completed_date === today);
+  const toggle = async (habitId: string, date: string = todayStr()) => {
+    const existing = logs.find((l) => l.habit_id === habitId && l.completed_date === date);
     try {
       if (existing) {
         await supabase.from('habit_logs').delete().eq('id', existing.id);
         setLogs((prev) => prev.filter((l) => l.id !== existing.id));
       } else {
-        const { data: inserted } = await supabase
+        const { data: inserted, error } = await supabase
           .from('habit_logs')
-          .insert({ user_id: user!.id, habit_id: habitId, completed_date: today })
-          .select()
-          .single();
-        if (inserted) setLogs((prev) => [...prev, inserted as HabitLog]);
+          .insert({ user_id: user!.id, habit_id: habitId, completed_date: date });
+        if (error) throw error;
+        const { data: row } = await supabase
+          .from('habit_logs')
+          .select('*')
+          .eq('habit_id', habitId)
+          .eq('completed_date', date)
+          .maybeSingle();
+        if (row) setLogs((prev) => [...prev, row as HabitLog]);
 
-        // XP + logros
-        const newXp = (profile?.xp ?? 0) + XP_PER_HABIT;
-        await updateProfile({ xp: newXp });
-        const newLogs = inserted ? [...logs, inserted as HabitLog] : logs;
-        const unlocked = await evaluateAchievements({
-          habits,
-          logs: newLogs,
-          xp: newXp,
-          justCompleted: { hour: new Date().getHours() },
-        });
-        return unlocked;
+        // XP + logros (solo al marcar el día de hoy)
+        if (date === todayStr()) {
+          const newXp = (profile?.xp ?? 0) + XP_PER_HABIT;
+          await updateProfile({ xp: newXp });
+          const newLogs = row ? [...logs, row as HabitLog] : logs;
+          return await evaluateAchievements({
+            habits,
+            logs: newLogs,
+            xp: newXp,
+            justCompleted: { hour: new Date().getHours() },
+          });
+        }
       }
     } catch (e: any) {
       setError(e.message ?? 'No se pudo actualizar');
@@ -115,16 +148,15 @@ export function useHabits() {
     setLogs((prev) => prev.filter((l) => l.habit_id !== id));
   };
 
-  const addLogAmount = async (habitId: string, amount: number) => {
-    const today = todayStr();
-    const existing = logs.find((l) => l.habit_id === habitId && l.completed_date === today);
+  const addLogAmount = async (habitId: string, amount: number, date: string = todayStr()) => {
+    const existing = logs.find((l) => l.habit_id === habitId && l.completed_date === date);
     if (existing) {
       await supabase.from('habit_logs').update({ amount }).eq('id', existing.id);
       setLogs((prev) => prev.map((l) => (l.id === existing.id ? { ...l, amount } : l)));
     } else {
       const { data: inserted } = await supabase
         .from('habit_logs')
-        .insert({ user_id: user!.id, habit_id: habitId, completed_date: today, amount })
+        .insert({ user_id: user!.id, habit_id: habitId, completed_date: date, amount })
         .select()
         .single();
       if (inserted) setLogs((prev) => [...prev, inserted as HabitLog]);

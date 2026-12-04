@@ -8,8 +8,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "predeploy": "npx expo export -p web && copy dist\\index.html dist\\404.html",
-    "deploy": "gh-pages -d dist -t"
+    "predeploy": "npx expo export -p web && copy dist\\index.html dist\\404.html && node scripts\\fix-asset-paths.js",
+    "deploy": "powershell -ExecutionPolicy Bypass -File scripts\\deploy.ps1"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",

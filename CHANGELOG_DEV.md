@@ -104,3 +104,34 @@ Se añadieron tablas nuevas y **Row Level Security (RLS)**. Sin ejecutar el SQL 
 
 ### Pendiente (requiere servicios externos)
 - Social (amigos/retos), widget de inicio, compartir imagen, notificaciones push y asistente IA: necesitan backend/keys adicionales (expo-notifications, push service, API de IA). La base de datos ya está lista para extender.
+
+---
+
+## 📅 4 de Diciembre, 2026 — v1.2.0 "Agenda y Rutinas"
+
+### ⚠️ PASO REQUERIDO: Ejecutar `supabase/schema_v2.sql`
+Añade columnas nuevas a `habits`. Sin esto, **crear/editar elementos fallará**:
+1. Editor SQL de Supabase → pegar `supabase/schema_v2.sql` → ejecutar.
+2. Columnas nuevas: `item_type`, `start_time`, `duration_min`, `category`.
+
+### Nueva pantalla de inicio (Agenda + Tareas)
+- **Vista Agenda**: los elementos con hora aparecen ordenados por hora con tarjetas de color (tipo calendario), con hora de inicio/fin y duración.
+- **Vista Tareas**: checklist de todos los elementos del día con casilla, racha 🔥, metas con barra de progreso y botón `+`.
+- **Selector de semana** (D L M J V S V) para navegar días; permite marcar días pasados.
+- Cabecera con fecha larga y progreso `n/m completados`.
+
+### Tipos de elemento
+- **Hábito**: tarea marcable, con meta opcional (ej. 2 L de agua).
+- **Rutina / Evento**: trabajo, estudio, reuniones… con **hora**, **duración** y **categoría** (Trabajo, Estudio, Salud, Deporte, Personal, Descanso).
+- El editor (al mantener pulsado un elemento) permite cambiar tipo, hora, duración, categoría, icono, color y frecuencia.
+
+### Corrección del despliegue (importante)
+- **Problema**: los iconos/fuentes (`assets/node_modules/**`) daban 404 en GitHub Pages y la app podía romper en producción.
+- **Causas**:
+    1. La rama `gh-pages` tenía un `.gitignore` con `node_modules/` y `gh-pages` ejecuta `git add .` dentro de esa rama → git se negaba a subir esos archivos.
+    2. En Windows, las rutas `assets/node_modules/...` superaban los 260 caracteres (`Filename too long`) → `git add` fallaba.
+- **Solución**: se reemplazó `gh-pages` por `scripts/deploy.ps1` (worktree temporal + `git add -A -f`), se activó `core.longpaths` global y `fix-asset-paths.js` duplica cada asset también **sin hash** (runtime de `@expo/vector-icons` pide rutas sin hash).
+- El arranque (`app/_layout.tsx`) ya no revienta si falla una fuente: solo avisa por consola.
+
+### Commits relacionados
+- `e0dd877` fix: Project URL y anon key de Supabase correctos.
