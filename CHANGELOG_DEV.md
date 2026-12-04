@@ -71,3 +71,36 @@ Para asegurar que la aplicación esté siempre actualizada y funcional en produc
 1. **Sincronización Git**: Cada cambio funcional debe ser guardado (`git add .`), confirmado (`git commit`) y subido (`git push`) al repositorio de GitHub inmediatamente.
 2. **Despliegue Continuo**: Inmediatamente después del push, se debe ejecutar `npm run deploy` para actualizar la versión web en GitHub Pages.
 3. **Validación de Bitácora**: Si el cambio soluciona un error nuevo, debe quedar registrado en este archivo para evitar regresiones.
+
+---
+
+## 📅 4 de Diciembre, 2026 — v1.1.0 "Sanctuary Plus"
+
+### ⚠️ PASO REQUERIDO: Ejecutar `supabase/schema.sql`
+Se añadieron tablas nuevas y **Row Level Security (RLS)**. Sin ejecutar el SQL la app fallará.
+1. Abrir el editor SQL de Supabase.
+2. Pegar y ejecutar el contenido de `supabase/schema.sql`.
+3. Esto crea: `profiles`, `anxiety_logs`, `achievements`, columnas nuevas en `habits`/`habit_logs`, RLS por usuario y el trigger que crea el perfil al registrarse.
+
+### Seguridad
+- **Aislamiento por usuario**: todas las tablas tienen RLS; cada usuario solo ve/edita lo suyo. Se eliminó el `tempUserId` quemado de Gym (ahora usa `useAuth`).
+- Credenciales de Supabase movidas a variables de entorno (`EXPO_PUBLIC_*`) con respaldo.
+
+### Arquitectura nueva
+- `types/index.ts` — tipos `Habit`, `HabitLog`, `Profile`, etc.
+- `utils/theme.tsx` — tema claro/oscuro/auto + 5 acentos, persistido.
+- `utils/date.ts`, `utils/gamification.ts`, `utils/achievements.ts` — fechas, rachas, XP/niveles, logros.
+- `hooks/useHabits.ts` — carga, toggle, CRUD, metas y XP centralizados.
+- `components/ui.tsx` — `MessageBanner`, `Heatmap`, `ProgressRing`, `EmptyState`, `PrimaryButton`.
+- `components/BreathingExercise.tsx` — respiración 4-4-6.
+
+### Features añadidas
+- **Hábitos**: CRUD completo, iconos, colores, frecuencia diaria/días, metas numéricas con progreso, encadenamiento (habit stacking), rachas actuales.
+- **Dejar**: temporizador real, ahorro acumulado, unidades no consumidas, hitos de salud, diario de ansiedad con intensidad, ejercicio de respiración.
+- **Progreso**: nivel + XP, % cumplimiento 30 días, heatmap 12 semanas, ranking de rachas, catálogo de logros.
+- **Ajustes**: modo claro/oscuro/auto, color de acento, exportar datos (JSON), cerrar sesión.
+- **Onboarding** de 3 pasos la primera vez.
+- **Login**: recuperación de contraseña y feedback visual unificado.
+
+### Pendiente (requiere servicios externos)
+- Social (amigos/retos), widget de inicio, compartir imagen, notificaciones push y asistente IA: necesitan backend/keys adicionales (expo-notifications, push service, API de IA). La base de datos ya está lista para extender.

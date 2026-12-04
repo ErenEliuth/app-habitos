@@ -1,93 +1,68 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, SafeAreaView, ActivityIndicator } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, SafeAreaView, ActivityIndicator } from 'react-native';
 import { supabase } from '@/utils/supabase';
 import { useRouter } from 'expo-router';
-import { useColorScheme } from '@/components/useColorScheme';
+import { useTheme } from '@/utils/theme';
+import { MessageBanner } from '@/components/ui';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [username, setUsername] = useState('');
   const [loading, setLoading] = useState(false);
-  const [mode, setMode] = useState<'login' | 'signup'>('login');
-  const [message, setMessage] = useState<{ text: string, type: 'error' | 'success' } | null>(null);
+  const [mode, setMode] = useState<'login' | 'signup' | 'recover'>('login');
+  const [message, setMessage] = useState<{ text: string, type: 'error' | 'success' | 'info' } | null>(null);
   const router = useRouter();
-  const colorScheme = useColorScheme();
-  
-  const isDark = colorScheme === 'dark';
+  const { palette: colors } = useTheme();
+
   const isLogin = mode === 'login';
-  
-  const colors = {
-    background: isDark ? '#121212' : '#f5f5f5',
-    card: isDark ? '#1E1E1E' : '#ffffff',
-    text: isDark ? '#ffffff' : '#000000',
-    textAlt: isDark ? '#aaaaaa' : '#555555',
-    input: isDark ? '#2A2A2A' : '#f0f0f0',
-    primary: '#10B981', 
-    error: '#EF4444',
-  };
+  const isRecover = mode === 'recover';
 
   const handleAuth = async () => {
     setMessage(null);
+    if (isRecover) {
+      if (!email) { setMessage({ text: 'Escribe tu correo', type: 'error' }); return; }
+      setLoading(true);
+      const { error } = await supabase.auth.resetPasswordForEmail(email);
+      setLoading(false);
+      if (error) setMessage({ text: error.message, type: 'error' });
+      else setMessage({ text: 'Revisa tu correo para restablecer la contraseña.', type: 'success' });
+      return;
+    }
     if (!email || !password || (!isLogin && !username)) {
       setMessage({ text: 'Por favor completa todos los campos requeridos', type: 'error' });
       return;
     }
-    
+
     setLoading(true);
-    console.log(`Intentando ${isLogin ? 'login' : 'registro'} para:`, email);
 
     try {
       if (isLogin) {
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) {
-          console.error("Error login detalle:", error);
-          let userMsg = error.message;
-          if (userMsg === 'Failed to fetch') {
-            userMsg = 'Error de conexión: No se pudo contactar con Supabase. Verifica tu SUPABASE_URL y SUPABASE_ANON_KEY.';
-          }
-          setMessage({ text: userMsg, type: 'error' });
+          setMessage({ text: error.message === 'Failed to fetch' ? 'Error de conexión con Supabase.' : error.message, type: 'error' });
         } else {
-          console.log("Login exitoso, sesión:", data.session ? "OK" : "Sin sesión");
           setMessage({ text: 'Acceso concedido. Entrando...', type: 'success' });
-          setTimeout(() => router.replace('/(tabs)'), 1000);
+          setTimeout(() => router.replace('/(tabs)'), 600);
         }
       } else {
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
-          options: {
-            data: { username: username }
-          }
+          options: { data: { username } },
         });
-
         if (error) {
-          console.error("Error registro detalle:", error);
           setMessage({ text: error.message, type: 'error' });
+        } else if (data.session) {
+          setMessage({ text: '¡Cuenta creada! Iniciando sesión...', type: 'success' });
+          setTimeout(() => router.replace('/(tabs)'), 800);
         } else {
-          console.log("Registro completado, data:", data);
-          if (data.session) {
-            setMessage({ text: '¡Cuenta creada! Iniciando sesión...', type: 'success' });
-            setTimeout(() => router.replace('/(tabs)'), 1500);
-          } else {
-            setMessage({ 
-              text: 'Registro completado. Por favor revisa tu correo para activar tu cuenta.', 
-              type: 'success' 
-            });
-            setTimeout(() => setMode('login'), 3000);
-          }
+          setMessage({ text: 'Registro completado. Revisa tu correo para activar tu cuenta.', type: 'success' });
+          setTimeout(() => setMode('login'), 3000);
         }
       }
     } catch (err: any) {
-      console.error("Error crítico en handleAuth:", err);
-      setMessage({ 
-        text: `Error de sistema: ${err.message || 'Error desconocido'}. Revisa la configuración de Supabase en utils/supabase.ts`, 
-        type: 'error' 
-      });
+      setMessage({ text: `Error: ${err.message || 'desconocido'}`, type: 'error' });
     } finally {
       setLoading(false);
     }
@@ -98,24 +73,12 @@ export default function LoginScreen() {
       <View style={[styles.card, { backgroundColor: colors.card }]}>
         <Text style={[styles.title, { color: colors.text }]}>Sanctuary</Text>
         <Text style={[styles.subtitle, { color: colors.textAlt }]}>
-          {isLogin ? 'Bienvenido de nuevo' : 'Crea tu cuenta gratuita'}
+          {isRecover ? 'Recupera tu contraseña' : isLogin ? 'Bienvenido de nuevo' : 'Crea tu cuenta gratuita'}
         </Text>
 
-        {message && (
-          <View style={[
-            styles.messageBox, 
-            { backgroundColor: message.type === 'error' ? colors.error + '20' : colors.primary + '20' }
-          ]}>
-            <Text style={[
-              styles.messageText, 
-              { color: message.type === 'error' ? colors.error : colors.primary }
-            ]}>
-              {message.text}
-            </Text>
-          </View>
-        )}
+        {message && <MessageBanner message={message.text} type={message.type} />}
 
-        {!isLogin && (
+        {!isLogin && !isRecover && (
           <>
             <View style={styles.inputContainer}>
               <Text style={[styles.label, { color: colors.text }]}>Nombre de Usuario</Text>
@@ -143,42 +106,57 @@ export default function LoginScreen() {
           />
         </View>
 
-        <View style={styles.inputContainer}>
-          <Text style={[styles.label, { color: colors.text }]}>Contraseña</Text>
-          <TextInput
-            style={[styles.input, { backgroundColor: colors.input, color: colors.text }]}
-            placeholder="********"
-            placeholderTextColor={colors.textAlt}
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-          />
-        </View>
+        {!isRecover && (
+          <View style={styles.inputContainer}>
+            <Text style={[styles.label, { color: colors.text }]}>Contraseña</Text>
+            <TextInput
+              style={[styles.input, { backgroundColor: colors.input, color: colors.text }]}
+              placeholder="********"
+              placeholderTextColor={colors.textAlt}
+              value={password}
+              onChangeText={setPassword}
+              secureTextEntry
+            />
+          </View>
+        )}
 
         {loading ? (
-          <ActivityIndicator size="large" color={colors.primary} style={styles.loader} />
+          <ActivityIndicator size="large" color={colors.accent} style={styles.loader} />
         ) : (
           <View style={styles.buttonContainer}>
             <TouchableOpacity 
-              style={[styles.button, { backgroundColor: colors.primary }]} 
+              style={[styles.button, { backgroundColor: colors.accent }]} 
               onPress={handleAuth}
             >
               <Text style={styles.primaryButtonText}>
-                {isLogin ? 'Iniciar Sesión' : 'Registrarse'}
+                {isRecover ? 'Enviar enlace' : isLogin ? 'Iniciar Sesión' : 'Registrarse'}
               </Text>
             </TouchableOpacity>
-            
-            <TouchableOpacity 
-              style={styles.toggleContainer} 
-              onPress={() => setMode(isLogin ? 'signup' : 'login')}
-            >
-              <Text style={[styles.toggleText, { color: colors.textAlt }]}>
-                {isLogin ? '¿No tienes cuenta? ' : '¿Ya tienes cuenta? '}
-                <Text style={{ color: colors.primary, fontWeight: 'bold' }}>
-                  {isLogin ? 'Crear Cuenta' : 'Iniciar Sesión'}
-                </Text>
-              </Text>
-            </TouchableOpacity>
+
+            {isRecover ? (
+              <TouchableOpacity style={styles.toggleContainer} onPress={() => setMode('login')}>
+                <Text style={[styles.toggleText, { color: colors.textAlt }]}>Volver a Iniciar Sesión</Text>
+              </TouchableOpacity>
+            ) : (
+              <>
+                <TouchableOpacity 
+                  style={styles.toggleContainer} 
+                  onPress={() => setMode(isLogin ? 'signup' : 'login')}
+                >
+                  <Text style={[styles.toggleText, { color: colors.textAlt }]}>
+                    {isLogin ? '¿No tienes cuenta? ' : '¿Ya tienes cuenta? '}
+                    <Text style={{ color: colors.accent, fontWeight: 'bold' }}>
+                      {isLogin ? 'Crear Cuenta' : 'Iniciar Sesión'}
+                    </Text>
+                  </Text>
+                </TouchableOpacity>
+                {isLogin && (
+                  <TouchableOpacity onPress={() => setMode('recover')}>
+                    <Text style={{ color: colors.accent, textAlign: 'center', marginTop: 4 }}>¿Olvidaste tu contraseña?</Text>
+                  </TouchableOpacity>
+                )}
+              </>
+            )}
           </View>
         )}
 
@@ -189,7 +167,7 @@ export default function LoginScreen() {
           marginTop: 20,
           opacity: 0.5 
         }}>
-          v1.0.7 - {new Date().toLocaleTimeString()}
+          v1.1.0
         </Text>
       </View>
     </SafeAreaView>

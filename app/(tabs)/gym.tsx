@@ -2,15 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
 import { MaterialIcons, Ionicons } from '@expo/vector-icons';
 import { supabase } from '@/utils/supabase';
-
-// Colores del ecosistema PWA
-const colors = {
-  background: '#121212',
-  card: '#1E1E1E',
-  border: '#333333',
-  text: '#FFFFFF',
-  accent: '#3B82F6', // Azul principal para Gym
-};
+import { useAuth } from '@/utils/auth';
+import { useTheme } from '@/utils/theme';
 
 const MACHINES = [
   { id: '1', name: 'Prensa de 45°', img: 'fitness-center' },
@@ -19,9 +12,9 @@ const MACHINES = [
 ];
 
 export default function GymScreen() {
-  // Nota temporal: Para probar rápido, asumimos un "ID de usuario quemado" si no hay sistema de login aún.
-  // En producción real, usaríamos Auth Context de Supabase.
-  const tempUserId = '00000000-0000-0000-0000-000000000000'; // Cámbialo si ya tienes auth
+  const { user } = useAuth();
+  const { palette: colors } = useTheme();
+  const tempUserId = user?.id ?? '';
   const [loading, setLoading] = useState(false);
   const [phase, setPhase] = useState<'setup' | 'routine'>('setup');
   const [currentIndex, setCurrentIndex] = useState(0);

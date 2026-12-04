@@ -1,36 +1,48 @@
 import React from 'react';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { MaterialIcons, Ionicons } from '@expo/vector-icons';
 import { Tabs, Redirect } from 'expo-router';
 import { useAuth } from '@/utils/auth';
+import { useTheme } from '@/utils/theme';
 
 export default function TabLayout() {
-  const { user, loading } = useAuth();
-  
-  if (loading) {
-    return null; // Or a loading spinner
-  }
+  const { user, loading, profile } = useAuth();
+  const { palette } = useTheme();
 
-  if (!user) {
-    return <Redirect href="/(auth)/login" />;
-  }
+  if (loading) return null;
+  if (!user) return <Redirect href="/(auth)/login" />;
+  if (profile && !profile.onboarded) return <Redirect href="/onboarding" />;
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: '#1E1E1E',
+          backgroundColor: palette.card,
           borderTopWidth: 1,
-          borderTopColor: '#333333',
+          borderTopColor: palette.border,
         },
-        tabBarActiveTintColor: '#10B981',
-      }}>
+        tabBarActiveTintColor: palette.accent,
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
           title: 'Hábitos',
           tabBarIcon: ({ color }) => <Ionicons name="checkmark-done" size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="quit"
+        options={{
+          title: 'Dejar',
+          tabBarIcon: ({ color }) => <MaterialIcons name="smoking-rooms" size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="progress"
+        options={{
+          title: 'Progreso',
+          tabBarIcon: ({ color }) => <Ionicons name="stats-chart" size={24} color={color} />,
         }}
       />
       <Tabs.Screen
@@ -41,11 +53,13 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="settings"
         options={{
-          href: null, // Ocultar el template "two"
+          title: 'Ajustes',
+          tabBarIcon: ({ color }) => <Ionicons name="settings" size={24} color={color} />,
         }}
       />
+      <Tabs.Screen name="two" options={{ href: null }} />
     </Tabs>
   );
 }
