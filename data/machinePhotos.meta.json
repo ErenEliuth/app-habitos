@@ -1,0 +1,202 @@
+{
+  "leg-press": {
+    "id": "leg-press",
+    "file": "leg-press.jpg",
+    "title": "Leg press (cropped, flipped).jpg",
+    "author": "The original uploader was SlimVirgin at English Wikipedia.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File%3ALeg_press_(cropped%2C_flipped).jpg",
+    "bytes": 97583
+  },
+  "hack-squat": {
+    "id": "hack-squat",
+    "file": "hack-squat.jpg",
+    "title": "HackSquatMachineExercise.JPG",
+    "author": "No machine-readable author provided. GeorgeStepanek assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File%3AHackSquatMachineExercise.JPG",
+    "bytes": 60834
+  },
+  "squat-machine": {
+    "id": "squat-machine",
+    "file": "squat-machine.jpg",
+    "title": "David Jobson & Ziggy Chima; machine hack squat.jpg",
+    "author": "brett jordan",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File%3ADavid_Jobson_%26_Ziggy_Chima%3B_machine_hack_squat.jpg",
+    "bytes": 87684
+  },
+  "leg-extension": {
+    "id": "leg-extension",
+    "file": "leg-extension.jpg",
+    "title": "LegExtensionMachineExercise.JPG",
+    "author": "No machine-readable author provided. GeorgeStepanek assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File%3ALegExtensionMachineExercise.JPG",
+    "bytes": 58168
+  },
+  "leg-curl": {
+    "id": "leg-curl",
+    "file": "leg-curl.jpg",
+    "title": "LyingLegCurlMachineExercise.JPG",
+    "author": "No machine-readable author provided. GeorgeStepanek assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File%3ALyingLegCurlMachineExercise.JPG",
+    "bytes": 51097
+  },
+  "calf-raise": {
+    "id": "calf-raise",
+    "file": "calf-raise.jpg",
+    "title": "SeatedCalfRaiseMachineExercise.JPG",
+    "author": "George Stepanek",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File%3ASeatedCalfRaiseMachineExercise.JPG",
+    "bytes": 50082
+  },
+  "hip-abduction": {
+    "id": "hip-abduction",
+    "file": "hip-abduction.jpg",
+    "title": "Hip abductor machine.jpg",
+    "author": "Teemeah",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File%3AHip_abductor_machine.jpg",
+    "bytes": 115817
+  },
+  "chest-press": {
+    "id": "chest-press",
+    "file": "chest-press.jpg",
+    "title": "Girl doing chest press machine exercise.jpg",
+    "author": "Tyler Read",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File%3AGirl_doing_chest_press_machine_exercise.jpg",
+    "bytes": 32920
+  },
+  "pec-deck": {
+    "id": "pec-deck",
+    "file": "pec-deck.jpg",
+    "title": "Pec deck Fly.jpg",
+    "author": "Aliva Sahoo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File%3APec_deck_Fly.jpg",
+    "bytes": 81475
+  },
+  "shoulder-press": {
+    "id": "shoulder-press",
+    "file": "shoulder-press.jpg",
+    "title": "Shoulder Press.jpg",
+    "author": "Aliva Sahoo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File%3AShoulder_Press.jpg",
+    "bytes": 85090
+  },
+  "biceps-curl": {
+    "id": "biceps-curl",
+    "file": "biceps-curl.jpg",
+    "title": "Bicep curl machine.jpg",
+    "author": "Aliva Sahoo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File%3ABicep_curl_machine.jpg",
+    "bytes": 74172
+  },
+  "lat-pulldown": {
+    "id": "lat-pulldown",
+    "file": "lat-pulldown.jpg",
+    "title": "Lat pulldown machine 20180112.jpg",
+    "author": "Santeri Viinamäki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File%3ALat_pulldown_machine_20180112.jpg",
+    "bytes": 59541
+  },
+  "seated-row": {
+    "id": "seated-row",
+    "file": "seated-row.jpg",
+    "title": "Woman using a seated cable row machine at the gym.jpg",
+    "author": "Miguel Angel Omaña Rojas",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File%3AWoman_using_a_seated_cable_row_machine_at_the_gym.jpg",
+    "bytes": 29504
+  },
+  "t-bar-row": {
+    "id": "t-bar-row",
+    "file": "t-bar-row.jpg",
+    "title": "T-bar-row-1.png",
+    "author": "Everkinetic",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File%3AT-bar-row-1.png",
+    "bytes": 48974
+  },
+  "cardio": {
+    "id": "cardio",
+    "file": "cardio.jpg",
+    "title": "Treadmill-gym.jpg",
+    "author": "GhoziSeptiandri",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File%3ATreadmill-gym.jpg",
+    "bytes": 59661
+  },
+  "pilates": {
+    "id": "pilates",
+    "file": "pilates.jpg",
+    "title": "Pilates reformer.jpg",
+    "author": "Maddi Bazzocco",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File%3APilates_reformer.jpg",
+    "bytes": 55128
+  },
+  "smith": {
+    "id": "smith",
+    "file": "smith.jpg",
+    "title": "Приседания в тренажере Смита.jpg",
+    "author": "ru:User:Russianname",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File%3A%D0%9F%D1%80%D0%B8%D1%81%D0%B5%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F_%D0%B2_%D1%82%D1%80%D0%B5%D0%BD%D0%B0%D0%B6%D0%B5%D1%80%D0%B5_%D0%A1%D0%BC%D0%B8%D1%82%D0%B0.jpg",
+    "bytes": 67242
+  },
+  "other": {
+    "id": "other",
+    "file": "other.jpg",
+    "title": "Fitness equipment in a modern gym with various machines and workout space during the morning hours.jpg",
+    "author": "Shixart1985",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File%3AFitness_equipment_in_a_modern_gym_with_various_machines_and_workout_space_during_the_morning_hours.jpg",
+    "bytes": 53225
+  },
+  "triceps-machine": {
+    "id": "triceps-machine",
+    "file": "triceps-machine.jpg",
+    "title": "Tricep Pull down.jpg",
+    "author": "Aliva Sahoo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File%3ATricep_Pull_down.jpg",
+    "bytes": 97288
+  },
+  "ab-machine": {
+    "id": "ab-machine",
+    "file": "ab-machine.jpg",
+    "title": "JTF Pumping Iron DVIDS204608.jpg",
+    "author": "Sgt. Carmen Steinbach",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File%3AJTF_Pumping_Iron_DVIDS204608.jpg",
+    "bytes": 46526
+  }
+}

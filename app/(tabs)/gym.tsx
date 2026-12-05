@@ -1,15 +1,24 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  SafeAreaView,
+  TouchableOpacity,
+  ScrollView,
+  ActivityIndicator,
+  Image,
+} from 'react-native';
 import { MaterialIcons, Ionicons } from '@expo/vector-icons';
 import { supabase } from '@/utils/supabase';
 import { useAuth } from '@/utils/auth';
 import { useTheme } from '@/utils/theme';
-import { GYM_DAYS, GYM_MACHINES, GYM_EXERCISES, GymDay } from '@/data/gymCatalog';
+import { GYM_DAYS, GYM_MACHINES, GYM_EXERCISES, GymDay, GymExercise } from '@/data/gymCatalog';
+import { MACHINE_PHOTOS } from '@/data/machinePhotos';
 
 type RoutineItem = {
   key: string;
-  name: string;
-  target: string;
+  ex: GymExercise;
   sets: number;
   reps: number;
   targetWeight: string;
@@ -18,6 +27,8 @@ type RoutineItem = {
   difficulty: string;
 };
 
+type Phase = 'setup' | 'plan' | 'routine';
+
 const machineById = (id: string) => GYM_MACHINES.find((m) => m.id === id);
 
 export default function GymScreen() {
@@ -25,7 +36,7 @@ export default function GymScreen() {
   const { palette: colors } = useTheme();
 
   const [loading, setLoading] = useState(true);
-  const [phase, setPhase] = useState<'setup' | 'routine'>('setup');
+  const [phase, setPhase] = useState<Phase>('setup');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [myMachines, setMyMachines] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
@@ -33,6 +44,8 @@ export default function GymScreen() {
   const [day, setDay] = useState<GymDay>('piernas');
   const [routine, setRoutine] = useState<RoutineItem[]>([]);
   const [routineLoading, setRoutineLoading] = useState(false);
+  const [regen, setRegen] = useState(0); // fuerza regenerar la rutina
+  const [openGif, setOpenGif] = useState<string | null>(null); // GIF expandido
 
   // ---------- Carga de máquinas guardadas ----------
   useEffect(() => {
@@ -48,11 +61,9 @@ export default function GymScreen() {
         const known = data.map((r) => r.machine_name).filter((n) => !!machineById(n));
         if (known.length > 0) {
           setMyMachines(known);
-          setPhase('routine');
-          const firstDay = GYM_DAYS.find((d) =>
-            known.some((id) => machineById(id)?.day === d.id)
-          );
+          const firstDay = GYM_DAYS.find((d) => known.some((id) => machineById(id)?.day === d.id));
           setDay((firstDay?.id as GymDay) ?? 'piernas');
+          setPhase('plan');
         }
       }
       setLoading(false);
@@ -67,7 +78,6 @@ export default function GymScreen() {
     async (ids: string[]) => {
       if (!user) return;
       setSaving(true);
-      // Reemplazo completo: borro lo anterior y guardo la nueva selección
       const del = await supabase.from('gym_machines').delete().eq('user_id', user.id);
       if (!del.error && ids.length > 0) {
         await supabase.from('gym_machines').upsert(
@@ -95,43 +105,63 @@ export default function GymScreen() {
     await saveMachines(ids);
     const firstDay = GYM_DAYS.find((d) => ids.some((id) => machineById(id)?.day === d.id));
     setDay((firstDay?.id as GymDay) ?? 'piernas');
-    setPhase('routine');
     setCurrentIndex(0);
+    setPhase('plan');
   };
 
-  // ---------- Generación de rutina por día ----------
+  // ---------- Ejercicios disponibles por día (con las máquinas elegidas) ----------
+  const ids = useMemo(() => new Set(myMachines), [myMachines]);
+
+  const exercisesForDay = useCallback(
+    (selectedDay: GymDay, all: boolean) => {
+      const list = GYM_EXERCISES.filter((e) => {
+        if (e.machine && !ids.has(e.machine)) return false;
+        if (all) return true;
+        return e.day === selectedDay;
+      });
+      // orden: compuestos primero, máximo 2 por máquina en cuerpo completo
+      const sorted = [...list].sort((a, b) => Number(b.compound) - Number(a.compound));
+      if (!all && selectedDay !== 'fullbody') return sorted;
+
+      const count: Record<string, number> = {};
+      return sorted.filter((e) => {
+        const k = e.machine || 'free';
+        count[k] = (count[k] || 0) + 1;
+        return count[k] <= 2;
+      });
+    },
+    [ids]
+  );
+
+  // Días con ejercicios disponibles (las tarjetas del plan)
+  const planDays = useMemo(() => {
+    return GYM_DAYS.map((d) => {
+      const list = exercisesForDay(d.id as GymDay, d.id === 'fullbody');
+      const machines = new Set(list.map((e) => e.machine).filter(Boolean) as string[]);
+      return { ...d, count: list.length, machines: machines.size };
+    }).filter((d) => d.count > 0);
+  }, [exercisesForDay]);
+
+  // ---------- Generación de la rutina de un día ----------
   const generateRoutine = useCallback(
-    async (selectedDay: GymDay, machines: string[]) => {
+    async (selectedDay: GymDay, machineIds: string[], shuffle: number) => {
       if (!user) return;
       setRoutineLoading(true);
 
-      const ids = new Set(machines);
-      const isFull = selectedDay === 'fullbody';
+      const target = selectedDay === 'cardio' ? 4 : 5;
+      const candidates = exercisesForDay(selectedDay, selectedDay === 'fullbody');
 
-      // 1) Ejercicios de máquina del día (o de todos los días si es cuerpo completo)
-      let machineEx = GYM_EXERCISES.filter((e) => {
-        if (!e.machine || !ids.has(e.machine)) return false;
-        if (isFull) return true;
-        return machineById(e.machine)?.day === selectedDay;
-      });
-
-      // Cuerpo completo: como máximo 2 por máquina para variar
-      if (isFull) {
-        const count: Record<string, number> = {};
-        machineEx = machineEx
-          .sort((a, b) => Number(b.compound) - Number(a.compound))
-          .filter((e) => {
-            count[e.machine!] = (count[e.machine!] || 0) + 1;
-            return count[e.machine!] <= 2;
-          });
+      // barajado estable por regeneración: gira el orden de los compuestos
+      let picks: GymExercise[];
+      if (shuffle > 0 && candidates.length > target) {
+        const offset = (shuffle * 3) % candidates.length;
+        const rotated = candidates.slice(offset).concat(candidates.slice(0, offset));
+        picks = rotated.slice(0, target);
       } else {
-        machineEx = machineEx.sort((a, b) => Number(b.compound) - Number(a.compound));
+        picks = candidates.slice(0, target);
       }
 
-      const target = selectedDay === 'cardio' ? 4 : 5;
-      let picks = machineEx.slice(0, target);
-
-      // 2) Relleno con peso corporal del día
+      // relleno con peso corporal si faltan
       if (picks.length < target) {
         const free = GYM_EXERCISES.filter(
           (e) => !e.machine && e.day === selectedDay && !picks.some((p) => p.id === e.id)
@@ -139,15 +169,7 @@ export default function GymScreen() {
         picks = picks.concat(free.slice(0, target - picks.length));
       }
 
-      // 3) Último recurso: peso corporal de otros días (evita pantalla vacía)
-      if (picks.length < 3) {
-        const free = GYM_EXERCISES.filter(
-          (e) => !e.machine && !picks.some((p) => p.id === e.id)
-        ).sort((a, b) => Number(b.compound) - Number(a.compound));
-        picks = picks.concat(free.slice(0, 3 - picks.length));
-      }
-
-      // 4) Pesos sugeridos desde el progreso anterior
+      // pesos sugeridos desde el progreso anterior
       const names = picks.map((p) => p.name);
       const lastBy: Record<string, { actual_weight?: string | null; difficulty?: string | null }> = {};
       if (names.length > 0) {
@@ -171,13 +193,11 @@ export default function GymScreen() {
         if (last && last.difficulty === 'Fácil' && !Number.isNaN(base)) {
           targetWeight = `${base + 5}kg`;
         }
-        const compound = p.compound;
         return {
-          key: `${p.id}-${i}`,
-          name: p.name,
-          target: p.target,
-          sets: compound ? 4 : 3,
-          reps: compound ? 10 : 12,
+          key: `${p.id}-${i}-${shuffle}`,
+          ex: p,
+          sets: p.compound ? 4 : 3,
+          reps: p.compound ? 10 : 12,
           targetWeight,
           completed: false,
           actualWeight: '',
@@ -186,17 +206,17 @@ export default function GymScreen() {
       });
 
       setRoutine(items);
+      setOpenGif(null);
       setRoutineLoading(false);
     },
-    [user]
+    [user, exercisesForDay]
   );
 
-  // Regenera cuando cambia el día o al entrar en la fase de rutina
   useEffect(() => {
     if (phase === 'routine' && !loading) {
-      generateRoutine(day, myMachines);
+      generateRoutine(day, myMachines, regen);
     }
-  }, [phase, day, loading]);
+  }, [phase, day, loading, regen]);
 
   const completeExercise = async (index: number, weight: string, diff: string) => {
     if (!user) return;
@@ -208,7 +228,7 @@ export default function GymScreen() {
 
     const { error } = await supabase.from('gym_progress').insert({
       user_id: user.id,
-      exercise_name: updated[index].name,
+      exercise_name: updated[index].ex.name,
       actual_weight: weight,
       difficulty: diff,
     });
@@ -224,19 +244,19 @@ export default function GymScreen() {
   }
 
   const current = GYM_MACHINES[currentIndex];
+  const currentPhoto = MACHINE_PHOTOS[current.id];
 
-  return (
-    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
-      <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.text }]}>Smart Gym</Text>
-        <Text style={[styles.subtitle, { color: colors.text + '80' }]}>
-          {phase === 'setup'
-            ? 'Elige las máquinas de tu gimnasio 🔍'
-            : `${myMachines.length} máquinas · ${GYM_DAYS.find((d) => d.id === day)?.name ?? ''} 💪`}
-        </Text>
-      </View>
+  // ---------- FASE SETUP: escaneo Tinder de máquinas ----------
+  if (phase === 'setup') {
+    return (
+      <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
+        <View style={styles.header}>
+          <Text style={[styles.title, { color: colors.text }]}>Smart Gym</Text>
+          <Text style={[styles.subtitle, { color: colors.text + '80' }]}>
+            Elige las máquinas de tu gimnasio 🔍
+          </Text>
+        </View>
 
-      {phase === 'setup' ? (
         <View style={styles.cardContainer}>
           <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
             <View style={styles.progress}>
@@ -249,12 +269,18 @@ export default function GymScreen() {
                 {current.group} · {GYM_DAYS.find((d) => d.id === current.day)?.name}
               </Text>
             </View>
-            <MaterialIcons
-              name={(current.icon as any) || 'fitness-center'}
-              size={80}
-              color={colors.accent}
-              style={{ marginVertical: 20 }}
-            />
+
+            {currentPhoto ? (
+              <Image source={{ uri: currentPhoto }} style={styles.machinePhoto} resizeMode="cover" />
+            ) : (
+              <MaterialIcons
+                name={(current.icon as any) || 'fitness-center'}
+                size={80}
+                color={colors.accent}
+                style={{ marginVertical: 20 }}
+              />
+            )}
+
             <Text style={[styles.cardTitle, { color: colors.text }]}>{current.name}</Text>
             <Text style={[styles.cardDesc, { color: colors.text + '80' }]}>
               ¿Tu gimnasio tiene esta máquina?
@@ -280,85 +306,205 @@ export default function GymScreen() {
             </TouchableOpacity>
           </View>
         </View>
-      ) : (
-        <ScrollView style={styles.routineContainer} contentContainerStyle={{ paddingBottom: 40 }}>
-          {/* Días de entrenamiento */}
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 16 }}>
-            <View style={{ flexDirection: 'row', gap: 8 }}>
-              {GYM_DAYS.map((d) => {
-                const active = d.id === day;
-                return (
-                  <TouchableOpacity
-                    key={d.id}
-                    style={[
-                      styles.dayChip,
-                      {
-                        backgroundColor: active ? colors.accent : colors.card,
-                        borderColor: active ? colors.accent : colors.border,
-                      },
-                    ]}
-                    onPress={() => setDay(d.id as GymDay)}
-                  >
-                    <Text style={{ color: active ? '#fff' : colors.text, fontWeight: '600' }}>
-                      {d.name}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </View>
-          </ScrollView>
+      </SafeAreaView>
+    );
+  }
 
-          {routineLoading ? (
-            <ActivityIndicator size="large" color={colors.accent} style={{ marginTop: 40 }} />
-          ) : routine.length === 0 ? (
+  // ---------- FASE PLAN: lista de rutinas por parte del cuerpo ----------
+  if (phase === 'plan') {
+    return (
+      <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
+        <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
+          <View style={styles.planHeader}>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.title, { color: colors.text }]}>Plan</Text>
+              <Text style={[styles.subtitle, { color: colors.text + '80' }]}>
+                Tus rutinas · {myMachines.length} máquinas
+              </Text>
+            </View>
+            <TouchableOpacity
+              style={[styles.editBtn, { backgroundColor: colors.card, borderColor: colors.border }]}
+              onPress={() => {
+                setCurrentIndex(0);
+                setPhase('setup');
+              }}
+            >
+              <MaterialIcons name="edit" size={18} color={colors.accent} />
+              <Text style={{ color: colors.accent, fontWeight: '600', marginLeft: 6 }}>Editar</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.planList}>
+            {planDays.map((d) => {
+              const photoId = GYM_EXERCISES.find(
+                (e) => e.day === d.id && e.machine && MACHINE_PHOTOS[e.machine]
+              )?.machine;
+              const photo = photoId ? MACHINE_PHOTOS[photoId] : null;
+              return (
+                <TouchableOpacity
+                  key={d.id}
+                  style={[styles.planCard, { backgroundColor: colors.card, borderColor: colors.border }]}
+                  onPress={() => {
+                    setDay(d.id as GymDay);
+                    setRegen(0);
+                    setPhase('routine');
+                  }}
+                  activeOpacity={0.75}
+                >
+                  <View style={[styles.planIcon, { backgroundColor: colors.accent }]}>
+                    <MaterialIcons name={d.icon as any} size={26} color="#fff" />
+                  </View>
+
+                  <View style={{ flex: 1 }}>
+                    <Text style={[styles.planName, { color: colors.text }]}>{d.name}</Text>
+                    <Text style={{ color: colors.text + '70', fontSize: 14, marginTop: 3 }}>
+                      {d.count} ejercicios · {d.machines} {d.machines === 1 ? 'máquina' : 'máquinas'}
+                    </Text>
+                  </View>
+
+                  {photo ? (
+                    <Image source={{ uri: photo }} style={styles.planThumb} resizeMode="cover" />
+                  ) : (
+                    <MaterialIcons name={d.icon as any} size={34} color={colors.text + '40'} />
+                  )}
+                  <MaterialIcons name="chevron-right" size={26} color={colors.text + '50'} />
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+
+          {planDays.length === 0 && (
             <View style={styles.empty}>
               <MaterialIcons name="fitness-center" size={48} color={colors.text + '60'} />
               <Text style={{ color: colors.text, textAlign: 'center', marginTop: 12, lineHeight: 22 }}>
-                {'No tienes máquinas para este día.\nAñade algunas para generar la rutina.'}
+                {'No tienes máquinas seleccionadas.\nEscanea tu gimnasio para crear tus rutinas.'}
               </Text>
               <TouchableOpacity
-                style={[styles.resetBtn, { backgroundColor: colors.accent, marginTop: 20, marginBottom: 0 }]}
+                style={[styles.primaryBtn, { backgroundColor: colors.accent, marginTop: 20 }]}
                 onPress={() => {
-                  setPhase('setup');
                   setCurrentIndex(0);
+                  setPhase('setup');
                 }}
               >
                 <Text style={{ color: 'white', fontWeight: 'bold' }}>Elegir máquinas</Text>
               </TouchableOpacity>
             </View>
-          ) : (
-            <>
-              {routine.map((ex, i) => (
+          )}
+
+          <Text style={[styles.hint, { color: colors.text + '60' }]}>
+            Toca una rutina para abrirla y registrar tu entrenamiento.
+          </Text>
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  // ---------- FASE ROUTINE: detalle de la rutina del día ----------
+  const dayInfo = GYM_DAYS.find((d) => d.id === day);
+
+  return (
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
+      <View style={styles.routineHeader}>
+        <TouchableOpacity
+          style={[styles.backBtn, { backgroundColor: colors.card, borderColor: colors.border }]}
+          onPress={() => setPhase('plan')}
+        >
+          <MaterialIcons name="arrow-back" size={22} color={colors.text} />
+        </TouchableOpacity>
+        <View style={{ flex: 1 }}>
+          <Text style={[styles.routineTitle, { color: colors.text }]}>{dayInfo?.name}</Text>
+          <Text style={{ color: colors.text + '70', fontSize: 14, marginTop: 2 }}>
+            {routine.length} ejercicios · {myMachines.length} máquinas
+          </Text>
+        </View>
+        <TouchableOpacity
+          style={[styles.backBtn, { backgroundColor: colors.card, borderColor: colors.border }]}
+          onPress={() => setRegen((r) => r + 1)}
+        >
+          <MaterialIcons name="refresh" size={20} color={colors.accent} />
+        </TouchableOpacity>
+      </View>
+
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 40 }}>
+        {routineLoading ? (
+          <ActivityIndicator size="large" color={colors.accent} style={{ marginTop: 40 }} />
+        ) : routine.length === 0 ? (
+          <View style={styles.empty}>
+            <MaterialIcons name="fitness-center" size={48} color={colors.text + '60'} />
+            <Text style={{ color: colors.text, textAlign: 'center', marginTop: 12, lineHeight: 22 }}>
+              {'No hay ejercicios para este día con tus máquinas.'}
+            </Text>
+            <TouchableOpacity
+              style={[styles.primaryBtn, { backgroundColor: colors.accent, marginTop: 20 }]}
+              onPress={() => {
+                setCurrentIndex(0);
+                setPhase('setup');
+              }}
+            >
+              <Text style={{ color: 'white', fontWeight: 'bold' }}>Añadir máquinas</Text>
+            </TouchableOpacity>
+          </View>
+        ) : (
+          <>
+            {routine.map((item, i) => {
+              const gifOpen = openGif === item.ex.gif && !!item.ex.gif;
+              return (
                 <View
-                  key={ex.key}
-                  style={[styles.exerciseCard, { backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1 }]}
+                  key={item.key}
+                  style={[styles.exerciseCard, { backgroundColor: colors.card, borderColor: colors.border }]}
                 >
                   <View style={styles.exHeader}>
                     <View style={{ flex: 1, paddingRight: 8 }}>
                       <Text style={[styles.exName, { color: colors.text }]}>
-                        {i + 1}. {ex.name}
+                        {i + 1}. {item.ex.name}
                       </Text>
                       <Text style={{ color: colors.text + '60', fontSize: 13, marginTop: 2 }}>
-                        {ex.target}
+                        {item.ex.target}
                       </Text>
                     </View>
-                    {ex.completed ? <Ionicons name="checkmark-circle" size={24} color="#10B981" /> : null}
+                    {item.completed ? <Ionicons name="checkmark-circle" size={24} color="#10B981" /> : null}
                   </View>
 
+                  {item.ex.gif ? (
+                    gifOpen ? (
+                      <View>
+                        <Image
+                          source={{ uri: item.ex.gif }}
+                          style={styles.gif}
+                          resizeMode="contain"
+                          onError={() => setOpenGif(null)}
+                        />
+                        <TouchableOpacity onPress={() => setOpenGif(null)} style={{ alignSelf: 'center', padding: 6 }}>
+                          <Text style={{ color: colors.text + '60', fontSize: 13 }}>Ocultar animación</Text>
+                        </TouchableOpacity>
+                      </View>
+                    ) : (
+                      <TouchableOpacity
+                        style={[styles.gifBtn, { borderColor: colors.accent + '60' }]}
+                        onPress={() => setOpenGif(item.ex.gif!)}
+                      >
+                        <MaterialIcons name="play-circle-outline" size={18} color={colors.accent} />
+                        <Text style={{ color: colors.accent, fontSize: 13, fontWeight: '600', marginLeft: 6 }}>
+                          Ver animación
+                        </Text>
+                      </TouchableOpacity>
+                    )
+                  ) : null}
+
                   <Text style={[styles.exDetails, { color: colors.text + '80' }]}>
-                    Series: {ex.sets} • Reps: {ex.reps}
+                    Series: {item.sets} • Reps: {item.reps}
                   </Text>
 
-                  {!ex.completed ? (
+                  {!item.completed ? (
                     <View style={styles.actionArea}>
                       <Text style={[styles.targetLabel, { color: colors.accent }]}>
-                        Peso sugerido: {ex.targetWeight}
+                        Peso sugerido: {item.targetWeight}
                       </Text>
 
                       <View style={styles.finishRow}>
                         <TouchableOpacity
                           style={[styles.finishBtn, { backgroundColor: '#10B98120' }]}
-                          onPress={() => completeExercise(i, ex.targetWeight, 'Fácil')}
+                          onPress={() => completeExercise(i, item.targetWeight, 'Fácil')}
                         >
                           <Text style={[styles.finishBtnText, { color: '#10B981' }]}>
                             ¡Fácil! (subir después)
@@ -368,10 +514,10 @@ export default function GymScreen() {
                       <View style={[styles.finishRow, { marginTop: 8 }]}>
                         <TouchableOpacity
                           style={[styles.finishBtn, { backgroundColor: colors.accent + '20' }]}
-                          onPress={() => completeExercise(i, ex.targetWeight, 'Normal')}
+                          onPress={() => completeExercise(i, item.targetWeight, 'Normal')}
                         >
                           <Text style={[styles.finishBtnText, { color: colors.accent }]}>
-                            Normal ({ex.targetWeight})
+                            Normal ({item.targetWeight})
                           </Text>
                         </TouchableOpacity>
                         <TouchableOpacity
@@ -387,28 +533,34 @@ export default function GymScreen() {
                   ) : (
                     <View style={[styles.completedBadge, { backgroundColor: '#10B98120' }]}>
                       <Text style={{ color: '#10B981', fontWeight: 'bold', textAlign: 'center' }}>
-                        Registrado: {ex.actualWeight} ({ex.difficulty})
+                        Registrado: {item.actualWeight} ({item.difficulty})
                       </Text>
                     </View>
                   )}
                 </View>
-              ))}
+              );
+            })}
 
-              <TouchableOpacity
-                style={[styles.resetBtn, { backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border }]}
-                onPress={() => {
-                  setPhase('setup');
-                  setCurrentIndex(0);
-                }}
-              >
-                <Text style={{ color: colors.text, fontWeight: 'bold' }}>
-                  Cambiar mis máquinas ({myMachines.length})
-                </Text>
-              </TouchableOpacity>
-            </>
-          )}
-        </ScrollView>
-      )}
+            <TouchableOpacity
+              style={[styles.primaryBtn, { backgroundColor: colors.accent, marginTop: 8 }]}
+              onPress={() => setRegen((r) => r + 1)}
+            >
+              <Text style={{ color: 'white', fontWeight: 'bold' }}>Generar otra rutina</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.resetBtn, { backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border }]}
+              onPress={() => {
+                setCurrentIndex(0);
+                setPhase('setup');
+              }}
+            >
+              <Text style={{ color: colors.text, fontWeight: 'bold' }}>
+                Cambiar mis máquinas ({myMachines.length})
+              </Text>
+            </TouchableOpacity>
+          </>
+        )}
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -421,7 +573,7 @@ const styles = StyleSheet.create({
   cardContainer: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
   card: {
     width: '100%',
-    padding: 32,
+    padding: 28,
     borderRadius: 24,
     alignItems: 'center',
     shadowColor: '#000',
@@ -438,6 +590,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 4,
     borderRadius: 12,
+    zIndex: 2,
   },
   chip: {
     marginTop: 8,
@@ -446,25 +599,77 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     backgroundColor: '#00000010',
   },
-  cardTitle: { fontSize: 26, fontWeight: 'bold', marginTop: 12, marginBottom: 12, textAlign: 'center' },
-  cardDesc: { fontSize: 16, textAlign: 'center', lineHeight: 24, marginBottom: 32 },
+  machinePhoto: {
+    width: '100%',
+    height: 170,
+    borderRadius: 16,
+    marginVertical: 16,
+    backgroundColor: '#00000015',
+  },
+  cardTitle: { fontSize: 26, fontWeight: 'bold', marginTop: 4, marginBottom: 8, textAlign: 'center' },
+  cardDesc: { fontSize: 16, textAlign: 'center', lineHeight: 24, marginBottom: 28 },
   swipeButtons: { flexDirection: 'row', gap: 30, justifyContent: 'center', width: '100%' },
   btn: { width: 80, height: 80, borderRadius: 40, alignItems: 'center', justifyContent: 'center', borderWidth: 2 },
   btnNo: { borderColor: '#EF4444', backgroundColor: '#EF444415' },
   btnYes: { borderColor: '#10B981', backgroundColor: '#10B98115' },
   skipBtn: { marginTop: 24, paddingVertical: 8, paddingHorizontal: 16 },
-  routineContainer: { flex: 1, paddingHorizontal: 24 },
-  dayChip: { paddingHorizontal: 16, paddingVertical: 10, borderRadius: 999, borderWidth: 1 },
-  exerciseCard: { padding: 20, borderRadius: 16, marginBottom: 16 },
+
+  // Plan (lista de rutinas)
+  planHeader: { flexDirection: 'row', alignItems: 'center', padding: 24, paddingTop: 40 },
+  editBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    borderRadius: 12,
+    borderWidth: 1,
+  },
+  planList: { paddingHorizontal: 24, gap: 14 },
+  planCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 16,
+    borderRadius: 20,
+    borderWidth: 1,
+    gap: 14,
+  },
+  planIcon: { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  planName: { fontSize: 20, fontWeight: 'bold' },
+  planThumb: { width: 56, height: 56, borderRadius: 12, backgroundColor: '#00000015' },
+  hint: { textAlign: 'center', marginTop: 22, paddingHorizontal: 32, fontSize: 14, lineHeight: 20 },
+
+  // Rutina
+  routineHeader: { flexDirection: 'row', alignItems: 'center', padding: 24, paddingTop: 40, gap: 14 },
+  routineTitle: { fontSize: 28, fontWeight: 'bold' },
+  backBtn: {
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+  },
+  exerciseCard: { padding: 18, borderRadius: 18, marginBottom: 14, borderWidth: 1 },
   exHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   exName: { fontSize: 18, fontWeight: 'bold' },
-  exDetails: { fontSize: 14, marginTop: 8, marginBottom: 16 },
-  actionArea: { marginTop: 8 },
-  targetLabel: { fontSize: 16, fontWeight: '600', marginBottom: 12 },
+  exDetails: { fontSize: 14, marginTop: 12, marginBottom: 14 },
+  gifBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingVertical: 9,
+    marginTop: 12,
+  },
+  gif: { width: '100%', height: 190, marginTop: 12, borderRadius: 12, backgroundColor: '#00000015' },
+  actionArea: { marginTop: 4 },
+  targetLabel: { fontSize: 15, fontWeight: '600', marginBottom: 12 },
   finishRow: { flexDirection: 'row', gap: 12 },
-  finishBtn: { flex: 1, padding: 16, borderRadius: 12, alignItems: 'center' },
-  finishBtnText: { fontWeight: 'bold', fontSize: 14, textAlign: 'center' },
+  finishBtn: { flex: 1, padding: 14, borderRadius: 12, alignItems: 'center' },
+  finishBtnText: { fontWeight: 'bold', fontSize: 13, textAlign: 'center' },
   completedBadge: { marginTop: 12, padding: 12, borderRadius: 8, alignItems: 'center' },
-  resetBtn: { padding: 18, borderRadius: 16, alignItems: 'center', marginTop: 20 },
+  resetBtn: { padding: 18, borderRadius: 16, alignItems: 'center', marginTop: 14 },
+  primaryBtn: { padding: 18, borderRadius: 16, alignItems: 'center', marginTop: 14 },
   empty: { alignItems: 'center', paddingTop: 40, paddingHorizontal: 16 },
 });

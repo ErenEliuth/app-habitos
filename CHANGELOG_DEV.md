@@ -64,6 +64,30 @@ Este archivo contiene el registro de cambios, errores encontrados y sus solucion
     alter table public.profiles add column if not exists quit_minutes integer not null default 10;
     ```
 
+### 5. Smart Gym: plan por partes del cuerpo + fotos de máquinas + animaciones
+- **Petición**: el Gym debe mostrar un **plan de rutinas por parte del cuerpo** (Piernas, Pecho, Espalda, Brazos, Hombros, Core, Cardio, Cuerpo completo — estilo lista de tarjetas), generado **con las máquinas que la persona eligió**, con **fotos de las máquinas** al elegirlas y **animaciones** de cada ejercicio. Fuentes propuestas por el usuario:
+    - `Mohamed1Youssef/Gym-Machines-Classifier` → **no contiene imágenes** (solo un modelo `.pth` y vídeos de YouTube); se usó como inspiración.
+    - `azilRababe/Exercises_Dataset` (MIT) → `gifs_data.json` con **~1.600 GIF** de ejercicios (URLs a fitnessprogramer.com).
+- **Fotos de máquinas (Wikimedia Commons, licencias libres)**:
+    - `scripts/fetch-machine-photos.js` → busca en Commons con términos por máquina, filtro estricto (TODAS las palabras clave en el título + lista de descarte) para no llevarse irrelevantes (una vasija romana para «belt squat», un trineo de 1900…), pausa 1,5 s y reintentos ante **HTTP 429**.
+    - `scripts/find-machine-photos.js` → descarga 4 candidatos por máquina para elegirlos **visualmente** (hoja de contactos `machine-photos.html`).
+    - `scripts/apply-machine-photos.js` → copia los ganadores, regenera `data/machinePhotos.ts` y `assets/machines/ATTRIBUTION.md`.
+    - **20 de 27 máquinas con foto** (1,28 MB en `assets/machines/`); las 7 restantes (belt-squat, hip-thrust, glute-machine, lateral-raise, assisted-pullup, push-sled, back-extension) usan **icono** al no haber foto válida.
+    - Atribución completa (autor, licencia, fuente) en `assets/machines/ATTRIBUTION.md`.
+- **Animaciones (Exercises_Dataset)**:
+    - `scripts/build-gym-catalog.js` descarga `gifs_data.json` y empareja por nombre del ejercicio en inglés: **exacto → sin ruido (lever/machine/seated/…) → difuso (Jaccard ≥ 0,6)**. Resultado: **234 de 447 ejercicios con GIF**; solo se guarda la URL (los GIF se cargan bajo demanda desde fitnessprogramer.com, no se empaquetan).
+    - Campo `gif?: string | null` en `GymExercise`.
+- **Pantalla `app/(tabs)/gym.tsx` rehecha con 3 fases**:
+    1. **setup (Tinder)**: 27 máquinas con **foto real** (o icono) + ✗/✓ y «Terminar (n elegidas)»; guarda ids en `gym_machines` (delete + insert).
+    2. **plan**: lista de tarjetas estilo «Plan / Tu rutina semanal» → cada tarjeta con icono del grupo, **«N ejercicios · M máquinas»**, miniatura de una máquina del día y chevron; cabecera con botón **Editar** (vuelve al escaneo).
+    3. **routine**: al tocar una tarjeta se genera la rutina de ese día (compuestos primero, 4-5 ejercicios, relleno de peso corporal), con **botón «Ver animación»** que expande el GIF, peso sugerido desde `gym_progress`, registro Fácil/Normal/Difícil con check al instante, botón **«Generar otra rutina»** (rotación del orden) y «Cambiar mis máquinas».
+- **Errores corregidos durante el desarrollo**:
+    - TS2322 `gif: null` vs `gif?: string` → tipo cambiado a `string | null`.
+    - TS2307 al importar `.jpg` → nuevo `types/assets.d.ts` con `declare module '*.jpg'` etc.
+    - Archivos `calf-raise..jpg` (doble punto) → renombrados; el script usaba `'.jpg'` como extensión por defecto (con punto) — corregido a `'jpg'`.
+    - Wikimedia **HTTP 429** al buscar muchas seguidas → pausa de 1,5 s + reintentos con espera progresiva.
+- **Regenerar todo**: `node scripts/fetch-machine-photos.js` → `find-machine-photos.js` → `apply-machine-photos.js` → `build-gym-catalog.js --local`.
+
 ---
 
 ## 📅 15 de Abril, 2026

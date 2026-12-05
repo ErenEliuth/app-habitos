@@ -1,7 +1,8 @@
 // GENERADO por scripts/build-gym-catalog.js — no editar a mano.
-// Catálogo de ejercicios basado en openGym (https://github.com/DuarteSantos8/openGym), AGPL-3.0.
-// Solo se incluyen datos de texto (nombres y músculos): sin imágenes ni animaciones,
-// que están licenciadas exclusivamente para openGym.
+// Catálogo basado en openGym (https://github.com/DuarteSantos8/openGym), AGPL-3.0,
+// solo con datos de texto (sin sus imágenes, licenciadas aparte).
+// Los GIF proceden de Exercises_Dataset (https://github.com/azilRababe/Exercises_Dataset),
+// MIT: solo se guardan las URLs de los animaciones, no los archivos.
 
 export type GymDay = 'piernas' | 'pecho' | 'espalda' | 'hombros' | 'brazos' | 'core' | 'cardio' | 'fullbody';
 
@@ -20,6 +21,7 @@ export type GymExercise = {
   target: string;
   day: GymDay;
   compound: boolean;
+  gif?: string | null; // animación (Exercises_Dataset) si se encontró coincidencia
 };
 
 export const GYM_DAYS = [
@@ -264,7 +266,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "assisted-pullup",
     "target": "Pectoral",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Assisted-Chest-Dip.gif"
   },
   {
     "id": "1222",
@@ -272,7 +275,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "assisted-pullup",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Close-Grip-Chin-Up.gif"
   },
   {
     "id": "0015",
@@ -280,7 +284,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "assisted-pullup",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0017",
@@ -288,7 +293,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "assisted-pullup",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Assisted-Pull-up.gif"
   },
   {
     "id": "1027",
@@ -296,7 +302,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Lever-Assisted-Leg-Press.gif"
   },
   {
     "id": "1431",
@@ -304,7 +311,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "assisted-pullup",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/03/Chin-Up.gif"
   },
   {
     "id": "1432",
@@ -312,7 +320,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "assisted-pullup",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Pull-up.gif"
   },
   {
     "id": "1028",
@@ -320,7 +329,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "assisted-pullup",
     "target": "Tríceps",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Lever-Overhand-Triceps-Dip.gif"
   },
   {
     "id": "0019",
@@ -328,7 +338,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "assisted-pullup",
     "target": "Tríceps",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Lever-Overhand-Triceps-Dip.gif"
   },
   {
     "id": "2364",
@@ -336,7 +347,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "assisted-pullup",
     "target": "Pectoral",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "10193",
@@ -344,7 +356,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Sistema cardiovascular",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "2331",
@@ -352,7 +365,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "cardio",
     "target": "Sistema cardiovascular",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "10639",
@@ -360,7 +374,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "back-extension",
     "target": "Abdomen",
     "day": "espalda",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "4762",
@@ -368,7 +383,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "back-extension",
     "target": "Glúteos",
     "day": "espalda",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "4763",
@@ -376,7 +392,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "back-extension",
     "target": "Oblicuos",
     "day": "espalda",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "4764",
@@ -384,7 +401,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "back-extension",
     "target": "Columna",
     "day": "espalda",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "4890",
@@ -392,7 +410,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "back-extension",
     "target": "Isquiotibiales",
     "day": "espalda",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2023/07/Glute-Ham-Raise.gif"
   },
   {
     "id": "4765",
@@ -400,7 +419,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "back-extension",
     "target": "Glúteos",
     "day": "espalda",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "6554",
@@ -408,7 +428,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "back-extension",
     "target": "Abdomen",
     "day": "espalda",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1383",
@@ -416,7 +437,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hack-squat",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/05/Hack-Squat-Calf-Raise.gif"
   },
   {
     "id": "1384",
@@ -424,7 +446,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hack-squat",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Hack-Machine-One-Leg-Calf-Raise.gif"
   },
   {
     "id": "5583",
@@ -432,7 +455,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Abdomen",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/07/Ab-Coaster-Machine.gif"
   },
   {
     "id": "6561",
@@ -440,7 +464,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Abdomen",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "5349",
@@ -448,7 +473,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-abduction",
     "target": "Abductores",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Lying-Leg-Raise.gif"
   },
   {
     "id": "2746",
@@ -456,7 +482,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-abduction",
     "target": "Abductores",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2747",
@@ -464,7 +491,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-abduction",
     "target": "Aductores",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1032",
@@ -472,7 +500,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "biceps-curl",
     "target": "Bíceps",
     "day": "brazos",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/seated-biceps-curl.gif"
   },
   {
     "id": "1874",
@@ -480,7 +509,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-extension",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/LEG-EXTENSION.gif"
   },
   {
     "id": "2287",
@@ -488,7 +518,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2015/11/Leg-Press.gif"
   },
   {
     "id": "0571",
@@ -496,7 +527,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "3096",
@@ -504,7 +536,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "8375",
@@ -512,7 +545,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2015/11/Leg-Press.gif"
   },
   {
     "id": "9387",
@@ -520,7 +554,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Lever-Assisted-Leg-Press.gif"
   },
   {
     "id": "0572",
@@ -528,7 +563,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "assisted-pullup",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/03/Chin-Up.gif"
   },
   {
     "id": "2749",
@@ -536,7 +572,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2015/11/Leg-Press.gif"
   },
   {
     "id": "0573",
@@ -544,7 +581,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "back-extension",
     "target": "Columna",
     "day": "espalda",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/seated-back-extension.gif"
   },
   {
     "id": "2266",
@@ -552,7 +590,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "back-extension",
     "target": "Columna",
     "day": "espalda",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "4213",
@@ -560,7 +599,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Chest-Press.gif"
   },
   {
     "id": "10328",
@@ -568,7 +608,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "belt-squat",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/05/Dumbbell-Bulgarian-Split-Squat.gif"
   },
   {
     "id": "9866",
@@ -576,7 +617,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "belt-squat",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "9865",
@@ -584,7 +626,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "belt-squat",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "9494",
@@ -592,7 +635,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "belt-squat",
     "target": "Isquiotibiales",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Romanian-Deadlift.gif"
   },
   {
     "id": "9876",
@@ -600,7 +644,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "belt-squat",
     "target": "Isquiotibiales",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "9877",
@@ -608,7 +653,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "belt-squat",
     "target": "Isquiotibiales",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "11529",
@@ -616,7 +662,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "belt-squat",
     "target": "Isquiotibiales",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/05/Kettlebell-Single-Leg-Deadlift.gif"
   },
   {
     "id": "2950",
@@ -624,7 +671,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "belt-squat",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2023/01/belt-squat.gif"
   },
   {
     "id": "11055",
@@ -632,7 +680,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "belt-squat",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "9493",
@@ -640,7 +689,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "belt-squat",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-sumo-squat.gif"
   },
   {
     "id": "6514",
@@ -648,7 +698,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "t-bar-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "6513",
@@ -656,7 +707,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "t-bar-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Bent-Over-Row.gif"
   },
   {
     "id": "10866",
@@ -664,7 +716,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "t-bar-row",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "6515",
@@ -672,7 +725,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "t-bar-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "6517",
@@ -680,7 +734,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "t-bar-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "6516",
@@ -688,7 +743,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "t-bar-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2023/02/Wide-Grip-Barbell-Bent-Over-Row-Plus.gif"
   },
   {
     "id": "4899",
@@ -696,7 +752,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "t-bar-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Bent-Over-Row.gif"
   },
   {
     "id": "3200",
@@ -704,7 +761,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "t-bar-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Bent-Over-Row.gif"
   },
   {
     "id": "0575",
@@ -712,7 +770,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "biceps-curl",
     "target": "Bíceps",
     "day": "brazos",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/06/Seated-Bicep-Curl-With-Resistance-Band.gif"
   },
   {
     "id": "4336",
@@ -720,7 +779,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "biceps-curl",
     "target": "Bíceps",
     "day": "brazos",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Biceps-Curl.gif"
   },
   {
     "id": "1863",
@@ -728,7 +788,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lat-pulldown",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/08/Lever-Cable-Rear-Pulldown.gif"
   },
   {
     "id": "1862",
@@ -736,7 +797,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "shoulder-press",
     "target": "Deltoides frontal",
     "day": "hombros",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Shoulder-Press.gif"
   },
   {
     "id": "2289",
@@ -744,7 +806,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "calf-raise",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Seated-Calf-Press-on-Leg-Press-Machine.gif"
   },
   {
     "id": "1220",
@@ -752,7 +815,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Gemelos",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Bench-Press-Machine-Standing-Calf-Raise.gif"
   },
   {
     "id": "1038",
@@ -760,7 +824,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "squat-machine",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0577",
@@ -768,7 +833,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Chest-Press.gif"
   },
   {
     "id": "0576",
@@ -776,7 +842,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Chest-Press.gif"
   },
   {
     "id": "1455",
@@ -784,7 +851,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2277",
@@ -792,7 +860,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "6881",
@@ -800,7 +869,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lat-pulldown",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Lat-Pulldown.gif"
   },
   {
     "id": "3344",
@@ -808,7 +878,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pec-deck",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Lever-Crossovers.gif"
   },
   {
     "id": "0578",
@@ -816,7 +887,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "other",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/05/Lever-Deadlift.gif"
   },
   {
     "id": "1300",
@@ -824,7 +896,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/01/Lever-Decline-Chest-Press.gif"
   },
   {
     "id": "2278",
@@ -832,7 +905,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/08/Decline-Chest-Press-Machine.gif"
   },
   {
     "id": "1858",
@@ -840,7 +914,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Abdomen",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/05/Decline-Sit-up.gif"
   },
   {
     "id": "1253",
@@ -848,7 +923,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "calf-raise",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Lever-Donkey-Calf-Raise.gif"
   },
   {
     "id": "0579",
@@ -856,7 +932,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lat-pulldown",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/05/Front-Pulldown.gif"
   },
   {
     "id": "1039",
@@ -864,7 +941,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "squat-machine",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "6601",
@@ -872,7 +950,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "glute-machine",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "6733",
@@ -880,7 +959,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hack-squat",
     "target": "Isquiotibiales",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0580",
@@ -888,7 +968,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "other",
     "target": "Trapecios",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Gripless-Shrug.gif"
   },
   {
     "id": "1439",
@@ -896,7 +977,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "other",
     "target": "Trapecios",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2288",
@@ -904,7 +986,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "other",
     "target": "Antebrazos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "5516",
@@ -912,7 +995,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hack-squat",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/10/Reverse-Hack-Squat.gif"
   },
   {
     "id": "1615",
@@ -920,7 +1004,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "biceps-curl",
     "target": "Bíceps",
     "day": "brazos",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Dumbbell-Preacher-Hammer-Curl.gif"
   },
   {
     "id": "0581",
@@ -928,7 +1013,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lat-pulldown",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2023/06/Lever-High-Row.gif"
   },
   {
     "id": "2662",
@@ -936,7 +1022,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lat-pulldown",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2663",
@@ -944,7 +1031,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lat-pulldown",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2286",
@@ -952,7 +1040,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "glute-machine",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "2146",
@@ -960,7 +1049,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-thrust",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "7384",
@@ -968,7 +1058,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-thrust",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2742",
@@ -976,7 +1067,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-thrust",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2743",
@@ -984,7 +1076,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-thrust",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2147",
@@ -992,7 +1085,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-thrust",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2951",
@@ -1000,7 +1094,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/08/Lever-Horizontal-Leg-Press.gif"
   },
   {
     "id": "2611",
@@ -1008,7 +1103,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/08/Lever-Horizontal-Leg-Press.gif"
   },
   {
     "id": "1299",
@@ -1016,7 +1112,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Incline-Chest-Press.gif"
   },
   {
     "id": "2659",
@@ -1024,7 +1121,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Incline-Chest-Press.gif"
   },
   {
     "id": "1479",
@@ -1032,7 +1130,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Incline-Chest-Press.gif"
   },
   {
     "id": "11718",
@@ -1040,7 +1139,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pec-deck",
     "target": "Deltoides posterior",
     "day": "pecho",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "5843",
@@ -1048,7 +1148,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pec-deck",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Incline-dumbbell-Fly.gif"
   },
   {
     "id": "1195",
@@ -1056,7 +1157,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Lever-Incline-Hammer-Chest-Press.gif"
   },
   {
     "id": "4371",
@@ -1064,7 +1166,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/12/One-Arm-Cable-Chest-Press.gif"
   },
   {
     "id": "10867",
@@ -1072,7 +1175,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "10646",
@@ -1080,7 +1184,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Incline-Cable-Row.gif"
   },
   {
     "id": "10113",
@@ -1088,7 +1193,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-abduction",
     "target": "Abductores",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0582",
@@ -1096,7 +1202,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-curl",
     "target": "Isquiotibiales",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Lever-Kneeling-Leg-Curl-.gif"
   },
   {
     "id": "2748",
@@ -1104,7 +1211,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "glute-machine",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Reverse-Hyperextension-Machine.gif"
   },
   {
     "id": "0583",
@@ -1112,7 +1220,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Oblicuos",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1870",
@@ -1120,7 +1229,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lat-pulldown",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0584",
@@ -1128,7 +1238,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lateral-raise",
     "target": "Deltoides lateral",
     "day": "hombros",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Lever-Lateral-Raise.gif"
   },
   {
     "id": "1876",
@@ -1136,7 +1247,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lateral-raise",
     "target": "Deltoides lateral",
     "day": "hombros",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Lateral-Raise.gif"
   },
   {
     "id": "3343",
@@ -1144,7 +1256,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lateral-raise",
     "target": "Deltoides lateral",
     "day": "hombros",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2665",
@@ -1152,7 +1265,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lat-pulldown",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0585",
@@ -1160,7 +1274,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-extension",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/LEG-EXTENSION.gif"
   },
   {
     "id": "7327",
@@ -1168,7 +1283,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-extension",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1873",
@@ -1176,7 +1292,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-extension",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/LEG-EXTENSION.gif"
   },
   {
     "id": "6523",
@@ -1184,7 +1301,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hack-squat",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "4214",
@@ -1192,7 +1310,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Band-Alternating-Low-Row-with-Twist.gif"
   },
   {
     "id": "4062",
@@ -1200,7 +1319,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "t-bar-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Lever-T-bar-Row.gif"
   },
   {
     "id": "1041",
@@ -1208,7 +1328,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/08/Lying-Chest-Press-Machine.gif"
   },
   {
     "id": "2276",
@@ -1216,7 +1337,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Abdomen",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Lever-Lying-Crunch.gif"
   },
   {
     "id": "2314",
@@ -1224,7 +1346,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Abdomen",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "9676",
@@ -1232,7 +1355,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-curl",
     "target": "Isquiotibiales",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "0586",
@@ -1240,7 +1364,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-curl",
     "target": "Isquiotibiales",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/04/Lying-Dumbbell-Leg-Curl.gif"
   },
   {
     "id": "11567",
@@ -1248,7 +1373,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-curl",
     "target": "Isquiotibiales",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/04/Lying-Dumbbell-Leg-Curl.gif"
   },
   {
     "id": "1856",
@@ -1256,7 +1382,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Abdomen",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/05/Alternate-Lying-Floor-Leg-Raise.gif"
   },
   {
     "id": "1590",
@@ -1264,7 +1391,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-curl",
     "target": "Isquiotibiales",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/04/Lying-Dumbbell-Leg-Curl.gif"
   },
   {
     "id": "1194",
@@ -1272,7 +1400,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "t-bar-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Lever-T-bar-Row.gif"
   },
   {
     "id": "3195",
@@ -1280,7 +1409,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-curl",
     "target": "Isquiotibiales",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/04/Lying-Dumbbell-Leg-Curl.gif"
   },
   {
     "id": "0587",
@@ -1288,7 +1418,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "shoulder-press",
     "target": "Deltoides frontal",
     "day": "hombros",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Bodyweight-Military-Press.gif"
   },
   {
     "id": "5326",
@@ -1296,7 +1427,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lat-pulldown",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0588",
@@ -1304,7 +1436,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "3102",
@@ -1312,7 +1445,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2282",
@@ -1320,7 +1454,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "other",
     "target": "Elevador de la escápula",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Lever-Neck-Extension-plate-loaded.gif"
   },
   {
     "id": "2283",
@@ -1328,7 +1463,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "other",
     "target": "Elevador de la escápula",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Lever-Neck-Right-Side-Flexion-plate-loaded.gif"
   },
   {
     "id": "2284",
@@ -1336,7 +1472,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "other",
     "target": "Elevador de la escápula",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Lever-Neck-Right-Side-Flexion-plate-loaded.gif"
   },
   {
     "id": "2974",
@@ -1344,7 +1481,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/12/One-Arm-Cable-Chest-Press.gif"
   },
   {
     "id": "5576",
@@ -1352,7 +1490,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/12/One-Arm-Cable-Chest-Press.gif"
   },
   {
     "id": "1356",
@@ -1360,7 +1499,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lat-pulldown",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/One-arm-Cable-Row.gif"
   },
   {
     "id": "1347",
@@ -1368,7 +1508,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lat-pulldown",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/01/Cable-One-Arm-Pulldown.gif"
   },
   {
     "id": "4215",
@@ -1376,7 +1517,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/One-arm-Cable-Row.gif"
   },
   {
     "id": "1235",
@@ -1384,7 +1526,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/One-arm-Cable-Row.gif"
   },
   {
     "id": "0590",
@@ -1392,7 +1535,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "shoulder-press",
     "target": "Deltoides frontal",
     "day": "hombros",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Dumbbell-One-Arm-Shoulder-Press.gif"
   },
   {
     "id": "5815",
@@ -1400,7 +1544,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/12/One-Arm-Cable-Chest-Press.gif"
   },
   {
     "id": "1571",
@@ -1408,7 +1553,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-extension",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/LEG-EXTENSION.gif"
   },
   {
     "id": "6355",
@@ -1416,7 +1562,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Chest-Press.gif"
   },
   {
     "id": "6356",
@@ -1424,7 +1571,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lat-pulldown",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Lat-Pulldown.gif"
   },
   {
     "id": "6354",
@@ -1432,7 +1580,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2015/11/Leg-Press.gif"
   },
   {
     "id": "0591",
@@ -1440,7 +1589,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "triceps-machine",
     "target": "Tríceps",
     "day": "brazos",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Lever-Overhand-Triceps-Dip.gif"
   },
   {
     "id": "7864",
@@ -1448,7 +1598,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "triceps-machine",
     "target": "Tríceps",
     "day": "brazos",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Cable-Rope-Overhead-Triceps-Extension.gif"
   },
   {
     "id": "1029",
@@ -1456,7 +1607,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Chest-Press.gif"
   },
   {
     "id": "1030",
@@ -1464,7 +1616,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pec-deck",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Pec-Deck-Fly.gif"
   },
   {
     "id": "4951",
@@ -1472,7 +1625,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "squat-machine",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/10/Pendulum-Squat.gif"
   },
   {
     "id": "1040",
@@ -1480,7 +1634,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "squat-machine",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Pistol-Squat.gif"
   },
   {
     "id": "0592",
@@ -1488,7 +1643,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "biceps-curl",
     "target": "Bíceps",
     "day": "brazos",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Lever-Preacher-Curl.gif"
   },
   {
     "id": "1872",
@@ -1496,7 +1652,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "biceps-curl",
     "target": "Bíceps",
     "day": "brazos",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Preacher-Curl.gif"
   },
   {
     "id": "2660",
@@ -1504,7 +1661,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "biceps-curl",
     "target": "Bíceps",
     "day": "brazos",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "5299",
@@ -1512,7 +1670,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "biceps-curl",
     "target": "Bíceps",
     "day": "brazos",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1614",
@@ -1520,7 +1679,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "biceps-curl",
     "target": "Bíceps",
     "day": "brazos",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "5447",
@@ -1528,7 +1688,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "5448",
@@ -1536,7 +1697,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2285",
@@ -1544,7 +1706,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "other",
     "target": "Dorsales",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Lever-Pullover-plate-loaded.gif"
   },
   {
     "id": "4378",
@@ -1552,7 +1715,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lat-pulldown",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Reverse-Grip-Barbell-Row.gif"
   },
   {
     "id": "2736",
@@ -1560,7 +1724,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lat-pulldown",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1616",
@@ -1568,7 +1733,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "biceps-curl",
     "target": "Bíceps",
     "day": "brazos",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1348",
@@ -1576,7 +1742,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Reverse-Grip-Barbell-Row.gif"
   },
   {
     "id": "0593",
@@ -1584,7 +1751,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "glute-machine",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Reverse-Hyperextension-Machine.gif"
   },
   {
     "id": "4174",
@@ -1592,7 +1760,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "shoulder-press",
     "target": "Deltoides posterior",
     "day": "hombros",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Lever-Reverse-Shoulder-Press.gif"
   },
   {
     "id": "1349",
@@ -1600,7 +1769,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "t-bar-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/08/Lever-Reverse-T-Bar-Row.gif"
   },
   {
     "id": "5784",
@@ -1608,7 +1778,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hack-squat",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/10/Reverse-Hack-Squat.gif"
   },
   {
     "id": "8712",
@@ -1616,7 +1787,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "other",
     "target": "Isquiotibiales",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Romanian-Deadlift.gif"
   },
   {
     "id": "2315",
@@ -1624,7 +1796,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "calf-raise",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1237",
@@ -1632,7 +1805,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Seated-Cable-Row.gif"
   },
   {
     "id": "5527",
@@ -1640,7 +1814,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pec-deck",
     "target": "Deltoides posterior",
     "day": "pecho",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/05/Bent-Over-Rear-Delt-Fly-Gymstick.gif"
   },
   {
     "id": "2335",
@@ -1648,7 +1823,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "calf-raise",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Seated-Calf-Press-on-Leg-Press-Machine.gif"
   },
   {
     "id": "7176",
@@ -1656,7 +1832,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "calf-raise",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0594",
@@ -1664,7 +1841,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "calf-raise",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Seated-Calf-Raise.gif"
   },
   {
     "id": "2666",
@@ -1672,7 +1850,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "calf-raise",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1452",
@@ -1680,7 +1859,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Abdomen",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Standing-Cable-Crunch.gif"
   },
   {
     "id": "0595",
@@ -1688,7 +1868,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Abdomen",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "2268",
@@ -1696,7 +1877,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Abdomen",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "3760",
@@ -1704,7 +1886,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Abdomen",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1451",
@@ -1712,7 +1895,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "triceps-machine",
     "target": "Tríceps",
     "day": "brazos",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0596",
@@ -1720,7 +1904,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pec-deck",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Fly.gif"
   },
   {
     "id": "3881",
@@ -1728,7 +1913,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Abdomen",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/07/Full-Crunch-Machine.gif"
   },
   {
     "id": "3759",
@@ -1736,7 +1922,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "other",
     "target": "Isquiotibiales",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2023/10/Dumbbell-Good-Morning.gif"
   },
   {
     "id": "2962",
@@ -1744,7 +1931,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "shoulder-press",
     "target": "Deltoides frontal",
     "day": "hombros",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/04/Lever-Shoulder-Press-Hammer-Grip.gif"
   },
   {
     "id": "0597",
@@ -1752,7 +1940,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-abduction",
     "target": "Abductores",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/HiP-ABDUCTION-MACHINE.gif"
   },
   {
     "id": "1869",
@@ -1760,7 +1949,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-abduction",
     "target": "Abductores",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "0598",
@@ -1768,7 +1958,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-abduction",
     "target": "Aductores",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/05/Cable-Hips-Adduction.gif"
   },
   {
     "id": "1867",
@@ -1776,7 +1967,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-abduction",
     "target": "Aductores",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "3768",
@@ -1784,7 +1976,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/08/Lever-Horizontal-Leg-Press.gif"
   },
   {
     "id": "3882",
@@ -1792,7 +1985,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Oblicuos",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/05/Seated-Side-Crunches.gif"
   },
   {
     "id": "0599",
@@ -1800,7 +1994,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-curl",
     "target": "Isquiotibiales",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Leg-Curl.gif"
   },
   {
     "id": "8604",
@@ -1808,7 +2003,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-curl",
     "target": "Isquiotibiales",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Leg-Curl.gif"
   },
   {
     "id": "3386",
@@ -1816,7 +2012,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-extension",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "7108",
@@ -1824,7 +2021,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-extension",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "2267",
@@ -1832,7 +2030,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2015/11/Leg-Press.gif"
   },
   {
     "id": "3385",
@@ -1840,7 +2039,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0600",
@@ -1848,7 +2048,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Abdomen",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/05/Crunch-With-Leg-Raise.gif"
   },
   {
     "id": "1216",
@@ -1856,7 +2057,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "calf-raise",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Hack-Machine-One-Leg-Calf-Raise.gif"
   },
   {
     "id": "1586",
@@ -1864,7 +2066,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-curl",
     "target": "Isquiotibiales",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Leg-Curl.gif"
   },
   {
     "id": "1573",
@@ -1872,7 +2075,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "squat-machine",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1572",
@@ -1880,7 +2084,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "squat-machine",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0602",
@@ -1888,7 +2093,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pec-deck",
     "target": "Deltoides posterior",
     "day": "pecho",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Reverse-Fly.gif"
   },
   {
     "id": "0601",
@@ -1896,7 +2102,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pec-deck",
     "target": "Deltoides posterior",
     "day": "pecho",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "3883",
@@ -1904,7 +2111,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Oblicuos",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/05/Seated-Side-Crunches.gif"
   },
   {
     "id": "1350",
@@ -1912,7 +2120,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Seated-Cable-Row.gif"
   },
   {
     "id": "2664",
@@ -1920,7 +2129,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Seated-Cable-Row.gif"
   },
   {
     "id": "2265",
@@ -1928,7 +2138,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "11056",
@@ -1936,7 +2147,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Seated-Scapular-Retraction-Exercise.gif"
   },
   {
     "id": "1454",
@@ -1944,7 +2156,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "shoulder-press",
     "target": "Deltoides frontal",
     "day": "hombros",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Shoulder-Press.gif"
   },
   {
     "id": "7177",
@@ -1952,7 +2165,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "calf-raise",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Single-Calf-Raise-on-Leg-Press-Machine.gif"
   },
   {
     "id": "10763",
@@ -1960,7 +2174,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-curl",
     "target": "Isquiotibiales",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Single-Leg-Curl.gif"
   },
   {
     "id": "7107",
@@ -1968,7 +2183,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Lever-Assisted-Leg-Press.gif"
   },
   {
     "id": "1232",
@@ -1976,7 +2192,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "squat-machine",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2023/09/Dumbbell-Squat.gif"
   },
   {
     "id": "1385",
@@ -1984,7 +2201,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/05/Leg-Press-Calf-Raise.gif"
   },
   {
     "id": "1453",
@@ -1992,7 +2210,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Oblicuos",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Barbell-Seated-Twist.gif"
   },
   {
     "id": "1574",
@@ -2000,7 +2219,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "squat-machine",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0603",
@@ -2008,7 +2228,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "shoulder-press",
     "target": "Deltoides frontal",
     "day": "hombros",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Lever-Shoulder-Press.gif"
   },
   {
     "id": "0869",
@@ -2016,7 +2237,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "shoulder-press",
     "target": "Deltoides frontal",
     "day": "hombros",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2318",
@@ -2024,7 +2246,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "shoulder-press",
     "target": "Deltoides frontal",
     "day": "hombros",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0604",
@@ -2032,7 +2255,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "other",
     "target": "Trapecios",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Lever-Shrug.gif"
   },
   {
     "id": "1221",
@@ -2040,7 +2264,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Trapecios",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Bench-Press.gif"
   },
   {
     "id": "1034",
@@ -2048,7 +2273,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-abduction",
     "target": "Abductores",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/04/Lever-Side-Hip-Abduction.gif"
   },
   {
     "id": "1035",
@@ -2056,7 +2282,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-abduction",
     "target": "Aductores",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/05/Lever-Side-Hip-Adduction.gif"
   },
   {
     "id": "8990",
@@ -2064,7 +2291,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pec-deck",
     "target": "Deltoides posterior",
     "day": "pecho",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "9862",
@@ -2072,7 +2300,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "biceps-curl",
     "target": "Bíceps",
     "day": "brazos",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/cable-preacher-curls.gif"
   },
   {
     "id": "11309",
@@ -2080,7 +2309,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lat-pulldown",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "5178",
@@ -2088,7 +2318,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-extension",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/07/Single-Leg-Extension.gif"
   },
   {
     "id": "2148",
@@ -2096,7 +2327,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-thrust",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Single-Leg-Hip-Thrust-Jump.gif"
   },
   {
     "id": "9509",
@@ -2104,7 +2336,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "calf-raise",
     "target": "Tibiales",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1875",
@@ -2112,7 +2345,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "squat-machine",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2023/09/Dumbbell-Squat.gif"
   },
   {
     "id": "10671",
@@ -2120,7 +2354,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Chest-Press.gif"
   },
   {
     "id": "10669",
@@ -2128,7 +2363,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Incline-Chest-Press.gif"
   },
   {
     "id": "10670",
@@ -2136,7 +2372,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "10672",
@@ -2144,7 +2381,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "11054",
@@ -2152,7 +2390,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-thrust",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0605",
@@ -2160,7 +2399,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "calf-raise",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Standing-Calf-Raise.gif"
   },
   {
     "id": "3758",
@@ -2168,7 +2408,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Chest-Press.gif"
   },
   {
     "id": "1031",
@@ -2176,7 +2417,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "glute-machine",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "8847",
@@ -2184,7 +2426,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lateral-raise",
     "target": "Deltoides lateral",
     "day": "hombros",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Lateral-Raise.gif"
   },
   {
     "id": "4347",
@@ -2192,7 +2435,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-curl",
     "target": "Isquiotibiales",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Leg-Curl.gif"
   },
   {
     "id": "1036",
@@ -2200,7 +2444,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "other",
     "target": "Flexores de cadera",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Lever-Standing-Leg-Raise.gif"
   },
   {
     "id": "9398",
@@ -2208,7 +2453,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pec-deck",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Pec-Deck-Fly.gif"
   },
   {
     "id": "1037",
@@ -2216,7 +2462,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "glute-machine",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "0938",
@@ -2224,7 +2471,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "cardio",
     "target": "Sistema cardiovascular",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "11880",
@@ -2232,7 +2480,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "t-bar-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Lever-T-bar-Row.gif"
   },
   {
     "id": "5327",
@@ -2240,7 +2489,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "t-bar-row",
     "target": "Isquiotibiales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0606",
@@ -2248,7 +2498,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "t-bar-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Lever-T-bar-Row.gif"
   },
   {
     "id": "1351",
@@ -2256,7 +2507,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "t-bar-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/08/Lever-Reverse-T-Bar-Row.gif"
   },
   {
     "id": "10065",
@@ -2264,7 +2516,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Oblicuos",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1857",
@@ -2272,7 +2525,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Abdomen",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1871",
@@ -2280,7 +2534,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "triceps-machine",
     "target": "Tríceps",
     "day": "brazos",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Lever-Overhand-Triceps-Dip.gif"
   },
   {
     "id": "0607",
@@ -2288,7 +2543,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "triceps-machine",
     "target": "Tríceps",
     "day": "brazos",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Lever-Tricep-Extension.gif"
   },
   {
     "id": "1033",
@@ -2296,7 +2552,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "triceps-machine",
     "target": "Tríceps",
     "day": "brazos",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "2198",
@@ -2304,7 +2561,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "triceps-machine",
     "target": "Tríceps",
     "day": "brazos",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "5333",
@@ -2312,7 +2570,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Oblicuos",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "0608",
@@ -2320,7 +2579,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "ab-machine",
     "target": "Oblicuos",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Barbell-Seated-Twist.gif"
   },
   {
     "id": "1313",
@@ -2328,7 +2588,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "seated-row",
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "8799",
@@ -2336,7 +2597,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hack-squat",
     "target": "Isquiotibiales",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "9929",
@@ -2344,7 +2606,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hack-squat",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "9848",
@@ -2352,7 +2615,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hip-thrust",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1301",
@@ -2360,7 +2624,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "chest-press",
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Inner-Chest-Press-Machine.gif"
   },
   {
     "id": "10854",
@@ -2368,7 +2633,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pilates",
     "target": "Deltoides lateral",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "10855",
@@ -2376,7 +2642,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pilates",
     "target": "Espalda alta",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "10658",
@@ -2384,7 +2651,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pilates",
     "target": "Abdomen",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "10853",
@@ -2392,7 +2660,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pilates",
     "target": "Columna",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "10657",
@@ -2400,7 +2669,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pilates",
     "target": "Gemelos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "10847",
@@ -2408,7 +2678,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pilates",
     "target": "Aductores",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "10655",
@@ -2416,7 +2687,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pilates",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "10656",
@@ -2424,7 +2696,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pilates",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "10654",
@@ -2432,7 +2705,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pilates",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "10849",
@@ -2440,7 +2714,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pilates",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "10848",
@@ -2448,7 +2723,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pilates",
     "target": "Gemelos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "10856",
@@ -2456,7 +2732,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pilates",
     "target": "Abdomen",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "10852",
@@ -2464,7 +2741,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pilates",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "10851",
@@ -2472,7 +2750,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pilates",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "10850",
@@ -2480,7 +2759,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "pilates",
     "target": "Aductores",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "2908",
@@ -2488,7 +2768,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Abdomen",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "2907",
@@ -2496,7 +2777,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Cuádriceps",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "2901",
@@ -2504,7 +2786,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Bíceps",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "5143",
@@ -2512,7 +2795,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Isquiotibiales",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "2909",
@@ -2520,7 +2804,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Deltoides lateral",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "9939",
@@ -2528,7 +2813,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Dorsales",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "2563",
@@ -2536,7 +2822,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Espalda alta",
     "day": "cardio",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "4428",
@@ -2544,7 +2831,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Cuádriceps",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "2904",
@@ -2552,7 +2840,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Isquiotibiales",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "2906",
@@ -2560,7 +2849,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Cuádriceps",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "5193",
@@ -2568,7 +2858,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Cuádriceps",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "2905",
@@ -2576,7 +2867,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Deltoides posterior",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "2830",
@@ -2584,7 +2876,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Glúteos",
     "day": "cardio",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2902",
@@ -2592,7 +2885,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Espalda alta",
     "day": "cardio",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2903",
@@ -2600,7 +2894,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Glúteos",
     "day": "cardio",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "4119",
@@ -2608,7 +2903,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Tríceps",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "3856",
@@ -2616,7 +2912,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2023/01/Resistance-Band-Overhead-Squat.gif"
   },
   {
     "id": "0673",
@@ -2624,7 +2921,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "lat-pulldown",
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Reverse-Lat-Pulldown.gif"
   },
   {
     "id": "1161",
@@ -2632,7 +2930,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "cardio",
     "target": "Sistema cardiovascular",
     "day": "cardio",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2224",
@@ -2640,7 +2939,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "3616",
@@ -2648,7 +2948,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1425",
@@ -2656,7 +2957,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "3617",
@@ -2664,7 +2966,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0738",
@@ -2672,7 +2975,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "calf-raise",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0739",
@@ -2680,7 +2984,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1464",
@@ -2688,7 +2993,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1463",
@@ -2696,7 +3002,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0740",
@@ -2704,7 +3011,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1575",
@@ -2712,7 +3020,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "10198",
@@ -2720,7 +3029,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Lever-Assisted-Leg-Press.gif"
   },
   {
     "id": "6734",
@@ -2728,7 +3038,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Lever-Assisted-Leg-Press.gif"
   },
   {
     "id": "1391",
@@ -2736,7 +3047,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Seated-Calf-Press-on-Leg-Press-Machine.gif"
   },
   {
     "id": "0741",
@@ -2744,7 +3056,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hack-squat",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0742",
@@ -2752,7 +3065,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "calf-raise",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1992",
@@ -2760,7 +3074,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hack-squat",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "7593",
@@ -2768,7 +3083,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Glúteos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0743",
@@ -2776,7 +3092,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hack-squat",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2345",
@@ -2784,7 +3101,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hack-squat",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2334",
@@ -2792,7 +3110,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "calf-raise",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "10764",
@@ -2800,7 +3119,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "squat-machine",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0744",
@@ -2808,7 +3128,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "squat-machine",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1392",
@@ -2816,7 +3137,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Gemelos",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Seated-Calf-Press-on-Leg-Press-Machine.gif"
   },
   {
     "id": "1579",
@@ -2824,7 +3146,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hack-squat",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1583",
@@ -2832,7 +3155,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hack-squat",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/10/Reverse-Hack-Squat.gif"
   },
   {
     "id": "8660",
@@ -2840,7 +3164,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "4327",
@@ -2848,7 +3173,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "leg-press",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "4100",
@@ -2856,7 +3182,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "hack-squat",
     "target": "Cuádriceps",
     "day": "piernas",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0746",
@@ -2864,7 +3191,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Trapecios",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2023/03/Behind-The-Back-Barbell-Shrug-Reverse-Barbell-Shrug.gif"
   },
   {
     "id": "5225",
@@ -2872,7 +3200,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Trapecios",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "4179",
@@ -2880,7 +3209,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0747",
@@ -2888,7 +3218,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Deltoides frontal",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Smith-Machine-Behind-Neck-Press.gif"
   },
   {
     "id": "0748",
@@ -2896,7 +3227,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Pectoral",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Bench-Press.gif"
   },
   {
     "id": "11303",
@@ -2904,7 +3236,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/10/dumbbell-bench-squat.gif"
   },
   {
     "id": "0749",
@@ -2912,7 +3245,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Isquiotibiales",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "5316",
@@ -2920,7 +3254,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Espalda alta",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1359",
@@ -2928,7 +3263,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Espalda alta",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Bent-Over-Row.gif"
   },
   {
     "id": "11762",
@@ -2936,7 +3272,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Espalda alta",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Bent-Over-Row.gif"
   },
   {
     "id": "1050",
@@ -2944,7 +3281,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Gemelos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Standing-Calf-Raise.gif"
   },
   {
     "id": "1164",
@@ -2952,7 +3290,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Gemelos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "0750",
@@ -2960,7 +3299,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0751",
@@ -2968,7 +3308,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Tríceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Close-Grip-Bench-Press.gif"
   },
   {
     "id": "6606",
@@ -2976,7 +3317,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/04/Barbell-Curtsey-Lunge.gif"
   },
   {
     "id": "0752",
@@ -2984,7 +3326,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2023/09/dumbbell-deadlifts.gif"
   },
   {
     "id": "0753",
@@ -2992,7 +3335,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Pectoral",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Smith-Machine-Decline-Bench-Press.gif"
   },
   {
     "id": "0754",
@@ -3000,7 +3344,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Pectoral",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Reverse-Grip-Incline-Dumbbell-Press.gif"
   },
   {
     "id": "6038",
@@ -3008,7 +3353,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "4546",
@@ -3016,7 +3362,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Bíceps",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/12/Barbell-Drag-Curl.gif"
   },
   {
     "id": "9042",
@@ -3024,7 +3371,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/04/Barbell-Split-Squat.gif"
   },
   {
     "id": "1594",
@@ -3032,7 +3380,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "6465",
@@ -3040,7 +3389,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "9041",
@@ -3048,7 +3398,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1595",
@@ -3056,7 +3407,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/front-squat.gif"
   },
   {
     "id": "1433",
@@ -3064,7 +3416,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "3281",
@@ -3072,7 +3425,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1519",
@@ -3080,7 +3434,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Isquiotibiales",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "0755",
@@ -3088,7 +3443,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/10/Reverse-Hack-Squat.gif"
   },
   {
     "id": "5142",
@@ -3096,7 +3452,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Trapecios",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/07/Kettlebell-Hang-Clean.gif"
   },
   {
     "id": "2919",
@@ -3104,7 +3461,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Pectoral",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Smith-Machine-Hex-Press.gif"
   },
   {
     "id": "0756",
@@ -3112,7 +3470,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Abdomen",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "3110",
@@ -3120,7 +3479,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0757",
@@ -3128,7 +3488,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Pectoral",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Incline-Barbell-Bench-Press.gif"
   },
   {
     "id": "10116",
@@ -3136,7 +3497,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Tríceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/04/Incline-Close-Grip-Bench-Press.gif"
   },
   {
     "id": "0758",
@@ -3144,7 +3506,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Pectoral",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Reverse-Grip-Incline-Dumbbell-Press.gif"
   },
   {
     "id": "0759",
@@ -3152,7 +3515,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Serrato",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "9385",
@@ -3160,7 +3524,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Tríceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Bench-Press.gif"
   },
   {
     "id": "3874",
@@ -3168,7 +3533,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1183",
@@ -3176,7 +3542,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "2952",
@@ -3184,7 +3551,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "0884",
@@ -3192,7 +3560,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Dumbbell-Lateral-Step-Up.gif"
   },
   {
     "id": "0760",
@@ -3200,7 +3569,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2015/11/Leg-Press.gif"
   },
   {
     "id": "1434",
@@ -3208,7 +3578,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0885",
@@ -3216,7 +3587,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Abductores",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1683",
@@ -3224,7 +3596,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Bíceps",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/06/Seated-Bicep-Curl-With-Resistance-Band.gif"
   },
   {
     "id": "1625",
@@ -3232,7 +3605,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Tríceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Close-Grip-Bench-Press.gif"
   },
   {
     "id": "1752",
@@ -3240,7 +3614,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Tríceps",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1626",
@@ -3248,7 +3623,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Pectoral",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/02/Barbell-Reverse-Close-grip-Bench-Press.gif"
   },
   {
     "id": "0761",
@@ -3256,7 +3632,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Espalda alta",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2671",
@@ -3264,7 +3641,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Espalda alta",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1360",
@@ -3272,7 +3650,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Espalda alta",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/One-arm-Cable-Row.gif"
   },
   {
     "id": "0886",
@@ -3280,7 +3659,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Isquiotibiales",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1393",
@@ -3288,7 +3668,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Gemelos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Hack-Machine-One-Leg-Calf-Raise.gif"
   },
   {
     "id": "4171",
@@ -3296,7 +3677,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2023/08/barbell-rack-pull.gif"
   },
   {
     "id": "0762",
@@ -3304,7 +3686,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Deltoides posterior",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/01/Dumbbell-Rear-Delt-Row.gif"
   },
   {
     "id": "5825",
@@ -3312,7 +3695,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0763",
@@ -3320,7 +3704,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Gemelos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1394",
@@ -3328,7 +3713,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Gemelos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1361",
@@ -3336,7 +3722,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Espalda alta",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/10/Dumbbell-Bent-Over-Reverse-Row.gif"
   },
   {
     "id": "2745",
@@ -3344,7 +3731,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Reverse-Hyperextension-Machine.gif"
   },
   {
     "id": "0764",
@@ -3352,7 +3740,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Pectoral",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Reverse-Grip-Incline-Dumbbell-Press.gif"
   },
   {
     "id": "4370",
@@ -3360,7 +3749,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Gemelos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Standing-Calf-Raise.gif"
   },
   {
     "id": "1395",
@@ -3368,7 +3758,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Gemelos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/09/Hack-Machine-One-Leg-Calf-Raise.gif"
   },
   {
     "id": "0765",
@@ -3376,7 +3767,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Deltoides frontal",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Shoulder-Press.gif"
   },
   {
     "id": "10863",
@@ -3384,7 +3776,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Deltoides frontal",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1426",
@@ -3392,7 +3785,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Antebrazos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Dumbbell-Wrist-Curl.gif"
   },
   {
     "id": "0766",
@@ -3400,7 +3794,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Deltoides frontal",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Shoulder-Press.gif"
   },
   {
     "id": "0767",
@@ -3408,7 +3803,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Trapecios",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Dumbbell-Shrug.gif"
   },
   {
     "id": "3945",
@@ -3416,7 +3812,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Espalda alta",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Bent-Over-Row.gif"
   },
   {
     "id": "0768",
@@ -3424,7 +3821,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0769",
@@ -3432,7 +3830,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0770",
@@ -3440,7 +3839,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2023/09/Dumbbell-Squat.gif"
   },
   {
     "id": "1596",
@@ -3448,7 +3848,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/10/dumbbell-bench-squat.gif"
   },
   {
     "id": "11053",
@@ -3456,7 +3857,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "8800",
@@ -3464,7 +3866,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Isquiotibiales",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0771",
@@ -3472,7 +3875,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Antebrazos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Behind-The-Back-Barbell-Wrist-Curl.gif"
   },
   {
     "id": "0772",
@@ -3480,7 +3884,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Deltoides frontal",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/05/Standing-Behind-Head-Military-Press.gif"
   },
   {
     "id": "0773",
@@ -3488,7 +3893,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Gemelos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/05/Leg-Press-Calf-Raise.gif"
   },
   {
     "id": "0774",
@@ -3496,7 +3902,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Deltoides frontal",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/04/Bodyweight-Military-Press.gif"
   },
   {
     "id": "1224",
@@ -3504,7 +3911,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Deltoides frontal",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Shoulder-Press.gif"
   },
   {
     "id": "11879",
@@ -3512,7 +3920,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Barbell-Step-Up.gif"
   },
   {
     "id": "1597",
@@ -3520,7 +3929,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Isquiotibiales",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "6796",
@@ -3528,7 +3938,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-sumo-squat.gif"
   },
   {
     "id": "7374",
@@ -3536,7 +3947,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2023/09/dumbbell-sumo-deadlift.gif"
   },
   {
     "id": "3142",
@@ -3544,7 +3956,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Glúteos",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-sumo-squat.gif"
   },
   {
     "id": "1396",
@@ -3552,7 +3965,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Tibiales",
     "day": "fullbody",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "11568",
@@ -3560,7 +3974,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/05/Dumbbell-Bulgarian-Split-Squat.gif"
   },
   {
     "id": "0775",
@@ -3568,7 +3983,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Deltoides lateral",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Cable-Upright-Row.gif"
   },
   {
     "id": "1308",
@@ -3576,7 +3992,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Pectoral",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/07/Wide-Grip-Barbell-Bench-Press.gif"
   },
   {
     "id": "1309",
@@ -3584,7 +4001,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Pectoral",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/07/Wide-Grip-Barbell-Bench-Press.gif"
   },
   {
     "id": "5223",
@@ -3592,7 +4010,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Trapecios",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1598",
@@ -3600,7 +4019,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "smith",
     "target": "Cuádriceps",
     "day": "fullbody",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Zercher-Squat.gif"
   },
   {
     "id": "0798",
@@ -3608,7 +4028,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "cardio",
     "target": "Sistema cardiovascular",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "8702",
@@ -3616,7 +4037,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "push-sled",
     "target": "Cuádriceps",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "9608",
@@ -3624,7 +4046,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "cardio",
     "target": "Sistema cardiovascular",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "3666",
@@ -3632,7 +4055,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": "cardio",
     "target": "Sistema cardiovascular",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2021/06/Incline-Treadmill.gif"
   },
   {
     "id": "0001",
@@ -3640,7 +4064,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Abdomen",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "5265",
@@ -3648,7 +4073,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Oblicuos",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/01/Bicycle-Twisting-Crunch.gif"
   },
   {
     "id": "4937",
@@ -3656,7 +4082,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Glúteos",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "9314",
@@ -3664,7 +4091,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Glúteos",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "5813",
@@ -3672,7 +4100,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Columna",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "1465",
@@ -3680,7 +4109,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Columna",
     "day": "piernas",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "8895",
@@ -3688,7 +4118,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Columna",
     "day": "espalda",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "5699",
@@ -3696,7 +4127,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Oblicuos",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "0002",
@@ -3704,7 +4136,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Oblicuos",
     "day": "core",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/09/standing-side-bend.gif"
   },
   {
     "id": "3531",
@@ -3712,7 +4145,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Sistema cardiovascular",
     "day": "hombros",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "4436",
@@ -3720,7 +4154,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Sistema cardiovascular",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "10729",
@@ -3728,7 +4163,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Sistema cardiovascular",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "3293",
@@ -3736,7 +4172,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Dorsales",
     "day": "espalda",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/01/Archer-Pull-up.gif"
   },
   {
     "id": "3294",
@@ -3744,7 +4181,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Pectoral",
     "day": "pecho",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/07/Archer-Push-Up.gif"
   },
   {
     "id": "6014",
@@ -3752,7 +4190,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Sistema cardiovascular",
     "day": "hombros",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "2355",
@@ -3760,7 +4199,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Abdomen",
     "day": "hombros",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "4229",
@@ -3768,7 +4208,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Sistema cardiovascular",
     "day": "cardio",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "3297",
@@ -3776,7 +4217,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Espalda alta",
     "day": "espalda",
-    "compound": false
+    "compound": false,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2023/06/Back-Lever.gif"
   },
   {
     "id": "0129",
@@ -3784,7 +4226,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Tríceps",
     "day": "brazos",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "2346",
@@ -3792,7 +4235,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Tríceps",
     "day": "brazos",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "1399",
@@ -3800,7 +4244,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Tríceps",
     "day": "brazos",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "3019",
@@ -3808,7 +4253,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Dorsales",
     "day": "espalda",
-    "compound": true
+    "compound": true,
+    "gif": null
   },
   {
     "id": "0134",
@@ -3816,7 +4262,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Pectoral",
     "day": "pecho",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "4060",
@@ -3824,7 +4271,8 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Pectoral",
     "day": "pecho",
-    "compound": false
+    "compound": false,
+    "gif": null
   },
   {
     "id": "3906",
@@ -3832,6 +4280,7 @@ export const GYM_EXERCISES: GymExercise[] = [
     "machine": null,
     "target": "Pectoral",
     "day": "pecho",
-    "compound": true
+    "compound": true,
+    "gif": "https://fitnessprogramer.com/wp-content/uploads/2022/01/Kneeling-Push-up.gif"
   }
 ];

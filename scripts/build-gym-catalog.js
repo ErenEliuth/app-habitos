@@ -1,14 +1,17 @@
 /**
- * Genera `data/gymCatalog.ts` a partir del catálogo de openGym (https://github.com/DuarteSantos8/openGym).
+ * Genera `data/gymCatalog.ts` a partir del catálogo de openGym (https://github.com/DuarteSantos8/openGym)
+ * y las animaciones de Exercises_Dataset (https://github.com/azilRababe/Exercises_Dataset).
  *
- *   node scripts/build-gym-catalog.js
+ *   node scripts/build-gym-catalog.js [--local]
  *
- * Descarga (o reutiliza con --local) tres fuentes:
- *   - frontend/src/lib/exercises-data.js   → 5.632 ejercicios (id, nombre, músculo, equipo, machineKind)
- *   - frontend/src/exercise-names/es.js    → nombres en español
- *   - frontend/src/lib/machine-kinds.js    → tipos de máquina del selector "¿qué tiene tu gimnasio?"
+ * Descarga (o reutiliza con --local) las fuentes:
+ *   - openGym frontend/src/lib/exercises-data.js   → 5.632 ejercicios (id, nombre, músculo, equipo, machineKind)
+ *   - openGym frontend/src/exercise-names/es.js    → nombres en español
+ *   - openGym frontend/src/lib/machine-kinds.js    → tipos de máquina del selector "¿qué tiene tu gimnasio?"
+ *   - Exercises_Dataset gifs_data.json             → animaciones GIF por nombre de ejercicio
  *
- * No copia imágenes ni animaciones: esas están licenciadas solo para openGym.
+ * Los GIF se emparejan por nombre (exacto, sin ruido y difuso) y solo se
+ * guardan las URLs: las imágenes no se copian a la app.
  */
 const fs = require('fs');
 const path = require('path');
@@ -23,6 +26,7 @@ const SOURCES = {
   exercises: `${RAW}/lib/exercises-data.js`,
   names: `${RAW}/exercise-names/es.js`,
   kinds: `${RAW}/lib/machine-kinds.js`,
+  gifs: 'https://raw.githubusercontent.com/azilRababe/Exercises_Dataset/main/gifs_data.json',
 };
 
 function get(url) {
@@ -47,7 +51,8 @@ function get(url) {
 }
 
 async function source(name) {
-  const file = path.join(CACHE, name + '.js');
+  const ext = name === 'gifs' ? '.json' : '.js';
+  const file = path.join(CACHE, name + ext);
   if (LOCAL && fs.existsSync(file)) return fs.readFileSync(file, 'utf8');
   const txt = await get(SOURCES[name]);
   fs.mkdirSync(CACHE, { recursive: true });
@@ -163,13 +168,74 @@ function dayOfMuscles(muscles) {
   return 'fullbody';
 }
 
+// ---------- Emparejamiento con las animaciones de Exercises_Dataset ----------
+const STOP = new Set(['with', 'and', 'the', 'on', 'of', 'at', 'for', 'a', 'an', 'using', 'in', 'to', 'by', 'from', 'is', 'as']);
+const NOISE = new Set([
+  'lever', 'plate', 'loaded', 'machine', 'machines', 'seated', 'standing', 'sitting', 'cable', 'smith',
+  'weight', 'weights', 'barbell', 'dumbbell', 'band', 'bands', 'kettlebell', 'body', 'assisted',
+  'alternate', 'alternating', 'version', 'free', 'floor', 'exercise',
+]);
+
+function tokens(s) {
+  return String(s)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .split(' ')
+    .filter((w) => w && !STOP.has(w));
+}
+const keyOf = (s) => tokens(s).join(' ');
+const noiseKeyOf = (s) => tokens(s).filter((w) => !NOISE.has(w)).join(' ');
+
+function jaccard(a, b) {
+  const B = new Set(b);
+  let inter = 0;
+  for (const x of a) if (B.has(x)) inter++;
+  return inter / (a.size + B.size - inter);
+}
+
+// Construye un buscador de GIF para un nombre de ejercicio en inglés.
+function buildGifFinder(gifs) {
+  const exact = new Map();
+  const noNoise = new Map();
+  for (const g of gifs) {
+    const k = keyOf(g.title);
+    const kn = noiseKeyOf(g.title);
+    if (k && !exact.has(k)) exact.set(k, g.gif_url);
+    if (kn && !noNoise.has(kn)) noNoise.set(kn, g.gif_url);
+  }
+  const entries = gifs.map((g) => ({ toks: new Set(tokens(g.title).filter((w) => !NOISE.has(w))), url: g.gif_url }));
+
+  return function find(nameEn) {
+    const k = keyOf(nameEn);
+    if (exact.has(k)) return exact.get(k);
+    const kn = noiseKeyOf(nameEn);
+    if (kn && noNoise.has(kn)) return noNoise.get(kn);
+    const et = tokens(nameEn).filter((w) => !NOISE.has(w));
+    if (et.length < 2) return null;
+    const set = new Set(et);
+    let best = null;
+    let bestScore = 0;
+    for (const e of entries) {
+      if (e.toks.size < 2) continue;
+      const j = jaccard(set, e.toks);
+      if (j > bestScore) {
+        bestScore = j;
+        best = e;
+      }
+    }
+    return bestScore >= 0.6 ? best.url : null;
+  };
+}
+
 async function main() {
-  const [exTxt, namesTxt, kindsTxt] = await Promise.all([
-    source('exercises'), source('names'), source('kinds'),
+  const [exTxt, namesTxt, kindsTxt, gifsTxt] = await Promise.all([
+    source('exercises'), source('names'), source('kinds'), source('gifs'),
   ]);
 
   const EXDB = parseJsonCall(exTxt);
   const NAMES = parseJsonCall(namesTxt);
+  const GIFS = JSON.parse(gifsTxt);
+  const findGif = buildGifFinder(GIFS);
 
   // Máquinas: del array MACHINE_KINDS del archivo original
   const kindIds = [...kindsTxt.matchAll(/\{ id: '([a-z0-9-]+)', group: '([a-z]+)'/g)].map((m) => ({
@@ -206,6 +272,7 @@ async function main() {
       target: MUSCLE_ES[e.tg] || e.tg,
       day,
       compound: COMPOUND.test(name) || COMPOUND.test(e.n),
+      gif: findGif(e.n),
     });
   }
 
@@ -226,15 +293,18 @@ async function main() {
       target: MUSCLE_ES[e.tg] || e.tg,
       day,
       compound: COMPOUND.test(e.n),
+      gif: findGif(e.n),
     });
   }
 
   const all = [...exercises, ...free];
+  const withGif = all.filter((e) => e.gif).length;
   const lines = [
     '// GENERADO por scripts/build-gym-catalog.js — no editar a mano.',
-    '// Catálogo de ejercicios basado en openGym (https://github.com/DuarteSantos8/openGym), AGPL-3.0.',
-    '// Solo se incluyen datos de texto (nombres y músculos): sin imágenes ni animaciones,',
-    '// que están licenciadas exclusivamente para openGym.',
+    '// Catálogo basado en openGym (https://github.com/DuarteSantos8/openGym), AGPL-3.0,',
+    '// solo con datos de texto (sin sus imágenes, licenciadas aparte).',
+    '// Los GIF proceden de Exercises_Dataset (https://github.com/azilRababe/Exercises_Dataset),',
+    '// MIT: solo se guardan las URLs de los animaciones, no los archivos.',
     '',
     "export type GymDay = 'piernas' | 'pecho' | 'espalda' | 'hombros' | 'brazos' | 'core' | 'cardio' | 'fullbody';",
     '',
@@ -253,6 +323,7 @@ async function main() {
     '  target: string;',
     '  day: GymDay;',
     '  compound: boolean;',
+    '  gif?: string | null; // animación (Exercises_Dataset) si se encontró coincidencia',
     '};',
     '',
     'export const GYM_DAYS = ' + JSON.stringify(DAYS.map(({ id, name, icon }) => ({ id, name, icon })), null, 2) + ' as const;',
@@ -269,6 +340,7 @@ async function main() {
   console.log(`Máquinas: ${machines.length}`);
   console.log(`Ejercicios de máquina: ${exercises.length}`);
   console.log(`Fallback cuerpo libre: ${free.length}`);
+  console.log(`Con animación GIF: ${withGif}/${all.length}`);
   console.log(`Total: ${all.length} → ${OUT}`);
   const size = fs.statSync(OUT).size;
   console.log(`Tamaño: ${(size / 1024).toFixed(1)} KB`);
