@@ -39,6 +39,31 @@ Este archivo contiene el registro de cambios, errores encontrados y sus solucion
     - `supabase/schema.sql` y `supabase/schema_fix.sql` incluyen las 3 columnas nuevas (idempotentes).
 - **Resiliencia**: `updateProfile()` en `utils/auth.tsx` reintenta sin las columnas nuevas si `schema_fix.sql` no está ejecutado, para no perder el resto del guardado.
 
+### 4. Integración de openGym en Smart Gym
+- **Petición**: el apartado Gym debe usar el catálogo real de [openGym](https://github.com/DuarteSantos8/openGym) (AGPL-3.0): catálogo de ejercicios, rutinas por día, selección tipo Tinder de las máquinas del gimnasio y rutina generada con esas máquinas.
+- **Catálogo nuevo** `data/gymCatalog.ts` (generado, ~85 KB):
+    - `scripts/build-gym-catalog.js` descarga de openGym `exercises-data.js` (5.632 ejercicios), `exercise-names/es.js` (nombres en español) y `machine-kinds.js` (tipos de máquina) y genera:
+    - `GYM_MACHINES`: **27 máquinas** (prensa, hack, mariposa, jalón, remo, smith…) con su **día** (piernas, pecho, espalda, hombros, brazos, core, cardio, fullbody).
+    - `GYM_EXERCISES`: **447 ejercicios** (422 de máquina + 25 de peso corporal de relleno) con nombre en español, músculo objetivo, día y si es compuesto.
+    - `GYM_DAYS`: los 8 días de entrenamiento.
+    - **No se copian imágenes ni animaciones**: están licenciadas solo para openGym (no AGPL). Solo datos de texto, con atribución en la cabecera del archivo.
+    - Regenerar: `node scripts/build-gym-catalog.js --local` (usa la caché de `%TEMP%\opengym`).
+- **Pantalla `app/(tabs)/gym.tsx` rehecha**:
+    1. **Fase setup (Tinder)**: recorre las 27 máquinas con ✗/✓, botón «Terminar (n elegidas)» y barra de progreso. Al acabar se **reemplaza** el contenido de `gym_machines` (delete + insert) guardando el **id** de la máquina (antes se guardaba el nombre).
+    2. **Fase rutina**: chips horizontales con los **8 días** (Piernas, Pecho, Espalda, Hombros, Brazos, Core, Cardio, Cuerpo completo). Al cambiar de día se regenera la rutina en local: ejercicios de las **máquinas elegidas** de ese día, ordenados compuestos primero, hasta 5 (4 en cardio), rellenos con peso corporal si faltan; en «Cuerpo completo» se toman de todas las máquinas (máx. 2 por máquina).
+    3. **Peso sugerido**: consulta `gym_progress` del usuario (último registro por ejercicio); si fue «Fácil» sube +5 kg.
+    4. Registro de progreso igual que antes (Fácil / Normal / Me costó) con el check al instante.
+    5. Si no hay máquinas para el día → aviso + botón «Elegir máquinas»; botón «Cambiar mis máquinas» para repetir el setup.
+- **Errores durante la integración**:
+    - TS2353 `aliases` no existe en `GymMachine` → el generador metía un campo `aliases` que no estaba en el tipo; eliminado del script y regenerado.
+    - PowerShell mostraba acentos rotos al leer los `.js` de openGym → era solo la consola (UTF-8 vs ANSI); los ficheros están bien. Usar `grep`/`read` para verificar acentos, no `Get-Content`.
+- **Pendiente (recordatorio)**: ejecutar en Supabase SQL Editor las 3 columnas de metas de tiempo si aún no se hizo:
+    ```sql
+    alter table public.profiles add column if not exists quit_kind text not null default 'consumo';
+    alter table public.profiles add column if not exists quit_freq integer not null default 1;
+    alter table public.profiles add column if not exists quit_minutes integer not null default 10;
+    ```
+
 ---
 
 ## 📅 15 de Abril, 2026
