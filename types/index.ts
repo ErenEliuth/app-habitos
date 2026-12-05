@@ -42,9 +42,17 @@ export type Profile = {
   quit_habit: string | null;
   price_per_pack: number;
   cigs_per_pack: number;
+  // Meta de tipo "tiempo" (masturbación, redes, videojuegos...): sin dinero, solo tiempo.
+  quit_kind: QuitKind;
+  quit_freq: number;      // veces al día que lo hacía (para estimar lo evitado)
+  quit_minutes: number;   // minutos por vez
   onboarded: boolean;
   created_at: string;
 };
+
+// 'consumo' = fumar, alcohol, azúcar... (hay precio y paquetes)
+// 'tiempo'  = solo se mide el tiempo, no el dinero
+export type QuitKind = 'consumo' | 'tiempo';
 
 export type AnxietyLog = {
   id: string;

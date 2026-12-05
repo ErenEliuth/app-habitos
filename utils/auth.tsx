@@ -21,9 +21,16 @@ const defaultProfile: Profile = {
   quit_habit: null,
   price_per_pack: 0,
   cigs_per_pack: 20,
+  quit_kind: 'consumo',
+  quit_freq: 1,
+  quit_minutes: 10,
   onboarded: false,
   created_at: '',
 };
+
+// Columnas nuevas: si schema_fix.sql no está ejecutado, se guardan solo las antiguas
+// para que el resto de la meta no se pierda.
+const NEW_COLS = ['quit_kind', 'quit_freq', 'quit_minutes'];
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
@@ -55,7 +62,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     async (patch: Partial<Profile>) => {
       if (!user) return;
       setProfile((p) => (p ? { ...p, ...patch } : p));
-      await supabase.from('profiles').update(patch).eq('id', user.id);
+      const { error } = await supabase.from('profiles').update(patch).eq('id', user.id);
+      if (error) {
+        console.warn('updateProfile:', error.message);
+        // Si falta una columna nueva (schema_fix.sql no ejecutado), reintentamos
+        // solo con las columnas clásicas para no perder el resto del guardado.
+        const missingNew = NEW_COLS.some((c) => error.message?.includes(c));
+        if (missingNew) {
+          const legacy: any = { ...patch };
+          NEW_COLS.forEach((c) => delete legacy[c]);
+          if (Object.keys(legacy).length) {
+            await supabase.from('profiles').update(legacy).eq('id', user.id);
+          }
+        }
+      }
     },
     [user]
   );

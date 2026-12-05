@@ -4,6 +4,16 @@ Este archivo contiene el registro de cambios, errores encontrados y sus solucion
 
 ## 📅 5 de Diciembre, 2026
 
+### 0. Error: pantalla negra + "recarga" al marcar un hábito
+- **Problema**: cada vez que se pulsaba el check de una tarea, la pantalla entera se ponía negra con el indicador de carga y volvía a cargar.
+- **Causa**: en `hooks/useHabits.ts`, `load()` dependía de `profile?.xp`. Marcar un hábito sube el XP → cambia `profile` → React reejecutaba `load()` → `setLoading(true)` → la pantalla se reemplazaba por el `ActivityIndicator`.
+- **Solución**:
+    1. `load()` ahora solo depende de `user`; el perfil se lee desde una referencia (`profileRef`).
+    2. `setLoading(true)` solo ocurre en la **primera** carga (`loadedRef`); las posteriores son `load({ silent: true })`.
+    3. El check ahora se confirma en **una sola petición** (antes eran dos: insert + select), así el chulito aparece al instante.
+- **Regla**: nunca poner estado de "carga global" en el mismo hook que se refresca por un cambio de XP/perfil.
+
+---
 ### 1. Vista única: Agenda + Tareas en la misma pantalla
 - **Petición**: "tenemos un apartado de agenda y otro de tarea, la idea es que sea uno solo y que se muestre todo en 1".
 - **Solución**: `app/(tabs)/index.tsx` ahora renderiza **una sola lista** dentro del mismo `ScrollView`:
@@ -17,6 +27,17 @@ Este archivo contiene el registro de cambios, errores encontrados y sus solucion
 - **Causa 2**: `profiles` existía antes de los scripts, así que `CREATE TABLE IF NOT EXISTS` la saltó y **faltaban 7 columnas** (`xp`, `quit_start`, `quit_habit`, `price_per_pack`, `cigs_per_pack`, `onboarded`, `created_at`). Eso rompía XP, onboarding y el modo "Dejar".
     - **Solución**: nuevo script idempotente `supabase/schema_fix.sql` (añade columnas + RLS + trigger de perfil + backfill de usuarios existentes). **Hay que ejecutarlo en el editor SQL de Supabase.**
 - **Prevención**: `isScheduled()` ahora tolera `frequency` nulo/undefined (evita que un registro viejo rompa toda la pantalla).
+
+### 3. Metas de TIEMPO en "Dejar" (sin dinero)
+- **Petición**: el apartado "Dejar" no era solo adicciones con dinero (fumar), también metas de tiempo como masturbación / redes / videojuegos, y en esas **solo debe contarse el tiempo, no el dinero**.
+- **Cambios**:
+    - `types/index.ts` → `Profile` gana `quit_kind` (`'consumo' | 'tiempo'`), `quit_freq` (veces/día) y `quit_minutes` (minutos/vez).
+    - `app/(tabs)/quit.tsx` → el modal de configuración tiene selector **Tipo de meta**: en *Consumo* se pide precio y unidades; en *Tiempo* se piden veces al día y minutos por vez (sin campos de dinero, y `price_per_pack`/`cigs_per_pack` se guardan en 0).
+    - Estadísticas: en *Tiempo* se muestran **Tiempo ganado**, **Ocasiones evitadas** y **Días libres**; en *Consumo* sigue el ahorro y lo no consumido.
+    - Hitos: nueva lista `HEALTH_TIME` (enfoque, autocontrol, sistema de recompensa) en lugar de los hitos pulmonares de fumar.
+    - Cabecera: muestra «Dejar: <meta>» + subtítulo según el tipo.
+    - `supabase/schema.sql` y `supabase/schema_fix.sql` incluyen las 3 columnas nuevas (idempotentes).
+- **Resiliencia**: `updateProfile()` en `utils/auth.tsx` reintenta sin las columnas nuevas si `schema_fix.sql` no está ejecutado, para no perder el resto del guardado.
 
 ---
 

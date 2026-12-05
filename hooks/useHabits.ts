@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/utils/supabase';
 import { useAuth } from '@/utils/auth';
 import type { Habit, HabitLog } from '@/types';
@@ -13,10 +13,20 @@ export function useHabits() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    if (!user) return;
-    setLoading(true);
-    setError(null);
+  // Referencias para no disparar recargas cuando cambia el perfil (XP, etc.)
+  const profileRef = useRef(profile);
+  profileRef.current = profile;
+  const loadedRef = useRef(false);
+
+  const load = useCallback(async (opts?: { silent?: boolean }) => {
+    if (!user) {
+      setLoading(false);
+      return;
+    }
+    // Solo la primera vez se muestra el indicador de carga; después se refresca en segundo plano
+    // para que marcar un hábito no "recargue" la pantalla entera.
+    if (opts?.silent) setError(null);
+    else setLoading(true);
     try {
       const { data: h, error: he } = await supabase
         .from('habits')
@@ -62,7 +72,7 @@ export function useHabits() {
           if (fallback) setHabits([fallback as Habit]);
         } else {
           setHabits((created as Habit[]) ?? []);
-          await evaluateAchievements({ habits: (created as Habit[]) ?? [], logs: [], xp: profile?.xp ?? 0 });
+          await evaluateAchievements({ habits: (created as Habit[]) ?? [], logs: [], xp: profileRef.current?.xp ?? 0 });
         }
       } else {
         setHabits(h as Habit[]);
@@ -79,11 +89,16 @@ export function useHabits() {
       setError(e.message ?? 'No pudimos cargar tus hábitos');
     } finally {
       setLoading(false);
+      loadedRef.current = true;
     }
-  }, [user, profile?.xp]);
+    // NOTA: solo depende de `user`. Antes dependía de `profile?.xp`, y como marcar un hábito
+    // sube el XP, se volvía a ejecutar `load()` con `setLoading(true)` -> pantalla negra + recarga.
+  }, [user]);
 
   useEffect(() => {
-    load();
+    if (loadedRef.current) load({ silent: true });
+    else load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [load]);
 
   const toggle = async (habitId: string, date: string = todayStr()) => {
@@ -93,16 +108,13 @@ export function useHabits() {
         await supabase.from('habit_logs').delete().eq('id', existing.id);
         setLogs((prev) => prev.filter((l) => l.id !== existing.id));
       } else {
-        const { data: inserted, error } = await supabase
+        // Insert y retorno de la fila en una sola petición (antes eran dos: se veía lento)
+        const { data: row, error } = await supabase
           .from('habit_logs')
-          .insert({ user_id: user!.id, habit_id: habitId, completed_date: date });
+          .insert({ user_id: user!.id, habit_id: habitId, completed_date: date })
+          .select()
+          .single();
         if (error) throw error;
-        const { data: row } = await supabase
-          .from('habit_logs')
-          .select('*')
-          .eq('habit_id', habitId)
-          .eq('completed_date', date)
-          .maybeSingle();
         if (row) setLogs((prev) => [...prev, row as HabitLog]);
 
         // XP + logros (solo al marcar el día de hoy)

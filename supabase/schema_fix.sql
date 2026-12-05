@@ -15,6 +15,12 @@ alter table public.profiles add column if not exists cigs_per_pack integer not n
 alter table public.profiles add column if not exists onboarded boolean not null default false;
 alter table public.profiles add column if not exists created_at timestamptz not null default now();
 
+-- Meta de tipo "tiempo" (masturbación, redes, videojuegos...): sin dinero, solo tiempo.
+-- quit_kind: 'consumo' (fumar/alcohol/azúcar: precio + paquetes) | 'tiempo' (solo tiempo)
+alter table public.profiles add column if not exists quit_kind text not null default 'consumo';
+alter table public.profiles add column if not exists quit_freq integer not null default 1;
+alter table public.profiles add column if not exists quit_minutes integer not null default 10;
+
 -- 2) Seguridad por usuario (RLS)
 alter table public.profiles enable row level security;
 drop policy if exists "profiles_all" on public.profiles;

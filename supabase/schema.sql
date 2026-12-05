@@ -40,6 +40,9 @@ create table if not exists public.profiles (
   quit_habit text,                              -- 'fumar', 'azucar'...
   price_per_pack numeric not null default 0,    -- para calcular ahorro
   cigs_per_pack integer not null default 20,
+  quit_kind text not null default 'consumo',    -- 'consumo' (dinero) | 'tiempo' (solo tiempo)
+  quit_freq integer not null default 1,         -- veces al día que lo hacía
+  quit_minutes integer not null default 10,     -- minutos por vez
   onboarded boolean not null default false,
   created_at timestamptz not null default now()
 );
