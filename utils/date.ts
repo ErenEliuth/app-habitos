@@ -22,11 +22,12 @@ export const lastNDays = (n: number): string[] => {
 
 // ¿El hábito toca hoy según su frecuencia?
 export const isScheduled = (
-  frequency: { type: 'daily' | 'weekly'; days: number[] },
+  frequency: { type: 'daily' | 'weekly'; days: number[] } | null | undefined,
   str: string
 ): boolean => {
+  if (!frequency) return true;
   if (frequency.type === 'daily') return true;
-  return frequency.days.includes(dayOfWeek(str));
+  return Array.isArray(frequency.days) && frequency.days.includes(dayOfWeek(str));
 };
 
 // Días transcurridos desde una fecha ISO (timestamptz) hasta ahora.

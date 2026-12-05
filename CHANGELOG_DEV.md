@@ -2,6 +2,24 @@
 
 Este archivo contiene el registro de cambios, errores encontrados y sus soluciones para evitar repetirlos en el futuro.
 
+## 📅 5 de Diciembre, 2026
+
+### 1. Vista única: Agenda + Tareas en la misma pantalla
+- **Petición**: "tenemos un apartado de agenda y otro de tarea, la idea es que sea uno solo y que se muestre todo en 1".
+- **Solución**: `app/(tabs)/index.tsx` ahora renderiza **una sola lista** dentro del mismo `ScrollView`:
+    - Sección **Agenda** → elementos con `start_time` (hora inicio + hora fin calculada).
+    - Sección **Tareas** → elementos sin hora (checkbox, racha, meta numérica con barra y botón `+`).
+    - Ambas secciones comparten la misma barra de progreso `hechos/total` y el mismo selector de semana.
+
+### 2. Error: "Al crear una actividad no se refleja en el menú"
+- **Causa 1 (la principal)**: `addHabit`, `updateHabit`, `deleteHabit` y `addLogAmount` **tragaban el error de Supabase** (`const { data } = ...` sin leer `error`). Si la inserción fallaba (faltaban columnas), la app no cerraba el modal ni mostraba nada: parecía que "no se guardaba".
+- **Solución**: ahora todos leen `error`, hacen `setError(...)` y devuelven `null`/`false`. El editor muestra el mensaje en un recuadro rojo dentro del propio modal y la pantalla principal lo repite como banner. Tras guardar con éxito se muestra el aviso ««título» añadido a tu día ✓».
+- **Causa 2**: `profiles` existía antes de los scripts, así que `CREATE TABLE IF NOT EXISTS` la saltó y **faltaban 7 columnas** (`xp`, `quit_start`, `quit_habit`, `price_per_pack`, `cigs_per_pack`, `onboarded`, `created_at`). Eso rompía XP, onboarding y el modo "Dejar".
+    - **Solución**: nuevo script idempotente `supabase/schema_fix.sql` (añade columnas + RLS + trigger de perfil + backfill de usuarios existentes). **Hay que ejecutarlo en el editor SQL de Supabase.**
+- **Prevención**: `isScheduled()` ahora tolera `frequency` nulo/undefined (evita que un registro viejo rompa toda la pantalla).
+
+---
+
 ## 📅 15 de Abril, 2026
 
 ### 1. Error: Pantalla en Blanco en GitHub Pages (Error 404 / _expo)

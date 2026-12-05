@@ -125,11 +125,21 @@ export function useHabits() {
   };
 
   const addHabit = async (partial: Partial<Habit> & { title: string }) => {
-    const { data } = await supabase
+    setError(null);
+    const { data, error: insertError } = await supabase
       .from('habits')
       .insert({ user_id: user!.id, ...partial })
       .select()
       .single();
+    if (insertError) {
+      setError(
+        'No se pudo guardar: ' +
+          (insertError.message?.includes('schema')
+            ? 'ejecuta supabase/schema_v2.sql en Supabase.'
+            : insertError.message)
+      );
+      return null;
+    }
     if (data) {
       setHabits((prev) => [...prev, data as Habit]);
       await evaluateAchievements({ habits: [...habits, data as Habit], logs, xp: profile?.xp ?? 0 });
@@ -138,27 +148,41 @@ export function useHabits() {
   };
 
   const updateHabit = async (id: string, patch: Partial<Habit>) => {
-    await supabase.from('habits').update(patch).eq('id', id);
+    setError(null);
+    const { error: updateError } = await supabase.from('habits').update(patch).eq('id', id);
+    if (updateError) {
+      setError('No se pudo actualizar: ' + updateError.message);
+      return false;
+    }
     setHabits((prev) => prev.map((h) => (h.id === id ? { ...h, ...patch } : h)));
+    return true;
   };
 
   const deleteHabit = async (id: string) => {
-    await supabase.from('habits').delete().eq('id', id);
+    setError(null);
+    const { error: deleteError } = await supabase.from('habits').delete().eq('id', id);
+    if (deleteError) {
+      setError('No se pudo eliminar: ' + deleteError.message);
+      return false;
+    }
     setHabits((prev) => prev.filter((h) => h.id !== id));
     setLogs((prev) => prev.filter((l) => l.habit_id !== id));
+    return true;
   };
 
   const addLogAmount = async (habitId: string, amount: number, date: string = todayStr()) => {
     const existing = logs.find((l) => l.habit_id === habitId && l.completed_date === date);
     if (existing) {
-      await supabase.from('habit_logs').update({ amount }).eq('id', existing.id);
+      const { error: upError } = await supabase.from('habit_logs').update({ amount }).eq('id', existing.id);
+      if (upError) return setError('No se pudo actualizar: ' + upError.message);
       setLogs((prev) => prev.map((l) => (l.id === existing.id ? { ...l, amount } : l)));
     } else {
-      const { data: inserted } = await supabase
+      const { data: inserted, error: insError } = await supabase
         .from('habit_logs')
         .insert({ user_id: user!.id, habit_id: habitId, completed_date: date, amount })
         .select()
         .single();
+      if (insError) return setError('No se pudo guardar: ' + insError.message);
       if (inserted) setLogs((prev) => [...prev, inserted as HabitLog]);
     }
   };

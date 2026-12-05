@@ -16,7 +16,7 @@ const DURATIONS = [15, 30, 45, 60, 90];
 type Draft = Partial<Habit> & { title: string };
 
 export function HabitEditor({
-  visible, editing, habits, onClose, onSave, onDelete, defaultItemType,
+  visible, editing, habits, onClose, onSave, onDelete, defaultItemType, error,
 }: {
   visible: boolean;
   editing: Habit | null;
@@ -25,6 +25,7 @@ export function HabitEditor({
   onSave: (data: Draft) => void;
   onDelete: () => void;
   defaultItemType?: ItemType;
+  error?: string | null;
 }) {
   const { palette } = useTheme();
 
@@ -265,6 +266,12 @@ export function HabitEditor({
             )}
 
             <View style={{ marginTop: 20 }}>
+              {!!error && (
+                <View style={[styles.errorBox, { backgroundColor: palette.danger + '18', borderColor: palette.danger + '55' }]}>
+                  <Ionicons name="alert-circle" size={16} color={palette.danger} />
+                  <Text style={{ color: palette.danger, fontSize: 13, flex: 1 }}>{error}</Text>
+                </View>
+              )}
               <PrimaryButton
                 label={editing ? 'Guardar cambios' : 'Crear'}
                 color={palette.accent}
@@ -317,6 +324,7 @@ const styles = StyleSheet.create({
   dayRow: { flexDirection: 'row', gap: 6, marginTop: 12 },
   dayBtn: { flex: 1, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   goalToggleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 20 },
+  errorBox: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: 12, borderWidth: 1, marginBottom: 12 },
   switch: { width: 48, height: 28, borderRadius: 14, position: 'relative' },
   knob: { position: 'absolute', top: 3, width: 22, height: 22, borderRadius: 11, backgroundColor: '#fff' },
   deleteBtn: { alignItems: 'center', paddingVertical: 14 },

@@ -21,34 +21,30 @@ export default function HomeScreen() {
     habits, logs, loading, error, toggle, addHabit, updateHabit, deleteHabit, addLogAmount,
   } = useHabits();
 
-  const [view, setView] = useState<'agenda' | 'tasks'>('agenda');
   const [selected, setSelected] = useState(todayStr());
   const [editorOpen, setEditorOpen] = useState(false);
   const [editing, setEditing] = useState<Habit | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const today = todayStr();
   const isFuture = selected > today;
 
-  // ---- Semana (domingo a sábado) de la fecha seleccionada ----
+  // Semana (domingo a sábado) de la fecha seleccionada
   const week = useMemo(() => {
     const start = addDays(selected, -dayOfWeek(selected));
     return Array.from({ length: 7 }, (_, i) => addDays(start, i));
   }, [selected]);
 
-  // ---- Elementos programados ese día ----
-  const dayItems = useMemo(
-    () => habits.filter((h) => isScheduled(h.frequency, selected)),
-    [habits, selected]
-  );
-
-  const timed = useMemo(
-    () =>
-      dayItems
-        .filter((h) => !!h.start_time)
+  // Todo lo programado ese día, separado en "con hora" y "sin hora"
+  const { timed, untimed } = useMemo(() => {
+    const items = habits.filter((h) => isScheduled(h.frequency, selected));
+    return {
+      timed: items.filter((h) => !!h.start_time)
         .sort((a, b) => (a.start_time! < b.start_time! ? -1 : 1)),
-    [dayItems]
-  );
+      untimed: items.filter((h) => !h.start_time),
+    };
+  }, [habits, selected]);
 
   const doneIds = useMemo(() => {
     const set = new Set<string>();
@@ -56,6 +52,7 @@ export default function HomeScreen() {
     return set;
   }, [logs, selected]);
 
+  const dayItems = [...timed, ...untimed];
   const doneCount = dayItems.filter((h) => doneIds.has(h.id)).length;
   const selDate = new Date(selected + 'T00:00:00Z');
 
@@ -78,19 +75,27 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: palette.background }]}>
-      {/* ---------- Header ---------- */}
+      {/* ---------- Cabecera ---------- */}
       <View style={styles.header}>
         <View style={{ flex: 1 }}>
           <Text style={[styles.headerDate, { color: palette.textAlt }]}>
             {DOW_LONG[selDate.getUTCDay()]}, {selDate.getUTCDate()} {MONTHS[selDate.getUTCMonth()]}
-            {selected !== today ? ' · Hoy' : ''}
+            {selected !== today ? ' · día elegido' : ''}
           </Text>
-          <Text style={[styles.title, { color: palette.text }]}>
-            {view === 'agenda' ? 'Agenda' : 'Tareas'}
-          </Text>
-          <Text style={[styles.progressText, { color: palette.textAlt }]}>
-            {doneCount}/{dayItems.length} completados
-          </Text>
+          <Text style={[styles.title, { color: palette.text }]}>Mi día</Text>
+          <View style={styles.progressRow}>
+            <View style={[styles.progressBg, { backgroundColor: palette.input }]}>
+              <View
+                style={[
+                  styles.progressFill,
+                  { width: `${dayItems.length ? (doneCount / dayItems.length) * 100 : 0}%`, backgroundColor: palette.accent },
+                ]}
+              />
+            </View>
+            <Text style={[styles.progressText, { color: palette.textAlt }]}>
+              {doneCount}/{dayItems.length}
+            </Text>
+          </View>
         </View>
         <TouchableOpacity onPress={openNew} style={[styles.addBtn, { backgroundColor: palette.accent }]}>
           <Ionicons name="add" size={28} color="#fff" />
@@ -99,6 +104,7 @@ export default function HomeScreen() {
 
       <View style={{ paddingHorizontal: 20 }}>
         {toast && <MessageBanner message={`🏆 ¡Logro desbloqueado! Código: ${toast}`} type="success" />}
+        {notice && <MessageBanner message={notice} type="success" />}
         {error && <MessageBanner message={error} type="error" />}
         {isFuture && <MessageBanner message="Aún no puedes marcar días futuros" type="info" />}
       </View>
@@ -107,7 +113,6 @@ export default function HomeScreen() {
       <View style={styles.weekRow}>
         {week.map((d) => {
           const isSel = d === selected;
-          const isToday = d === today;
           const count = habits
             .filter((h) => isScheduled(h.frequency, d))
             .filter((h) => logs.some((l) => l.completed_date === d && l.habit_id === h.id)).length;
@@ -132,34 +137,28 @@ export default function HomeScreen() {
         })}
       </View>
 
-      {/* ---------- Toggle Agenda / Tareas ---------- */}
-      <View style={[styles.seg, { backgroundColor: palette.card }]}>
-        {([
-          { t: 'agenda', label: 'Agenda', icon: 'time' },
-          { t: 'tasks', label: 'Tareas', icon: 'checkbox' },
-        ] as const).map((o) => (
-          <TouchableOpacity
-            key={o.t}
-            onPress={() => setView(o.t)}
-            style={[styles.segBtn, { backgroundColor: view === o.t ? palette.accent : 'transparent' }]}
-          >
-            <Ionicons name={o.icon as any} size={16} color={view === o.t ? '#fff' : palette.textAlt} />
-            <Text style={{ color: view === o.t ? '#fff' : palette.textAlt, fontWeight: '700', marginLeft: 6 }}>{o.label}</Text>
-          </TouchableOpacity>
-        ))}
-      </View>
-
-      {/* ---------- Contenido ---------- */}
+      {/* ---------- Todo en una sola vista ---------- */}
       <ScrollView style={styles.content} contentContainerStyle={{ paddingBottom: 40 }}>
-        {view === 'agenda' ? (
-          timed.length === 0 ? (
-            <EmptyState
-              icon="time-outline"
-              title="Sin horarios este día"
-              subtitle="Crea una rutina con hora y aparecerá aquí ordenada."
-            />
-          ) : (
-            timed.map((h) => {
+        {dayItems.length === 0 && (
+          <EmptyState
+            icon="leaf"
+            title="Día libre"
+            subtitle="Pulsa el + para añadir tus hábitos y rutinas."
+          />
+        )}
+
+        {/* --- Agenda (elementos con hora) --- */}
+        {timed.length > 0 && (
+          <>
+            <View style={styles.sectionRow}>
+              <Ionicons name="time" size={16} color={palette.accent} />
+              <Text style={[styles.sectionTitle, { color: palette.text }]}>Agenda</Text>
+              <Text style={[styles.sectionCount, { color: palette.textAlt }]}>
+                {timed.filter((h) => doneIds.has(h.id)).length}/{timed.length}
+              </Text>
+            </View>
+
+            {timed.map((h) => {
               const done = doneIds.has(h.id);
               const end = addMinutes(h.start_time!, h.duration_min ?? 60);
               return (
@@ -174,7 +173,7 @@ export default function HomeScreen() {
                     onLongPress={() => openEdit(h)}
                     style={[styles.eventCard, { backgroundColor: done ? h.color + '55' : h.color }]}
                   >
-                    <View style={[styles.eventIcon, { backgroundColor: '#ffffff30' }]}>
+                    <View style={styles.eventIcon}>
                       <Ionicons name={(h.icon as any) || 'time'} size={20} color="#fff" />
                     </View>
                     <View style={{ flex: 1 }}>
@@ -184,86 +183,82 @@ export default function HomeScreen() {
                         {h.duration_min ? ` · ${h.duration_min} min` : ''}
                       </Text>
                     </View>
-                    <Ionicons
-                      name={done ? 'checkmark-circle' : 'chevron-forward'}
-                      size={22}
-                      color="#fff"
-                    />
+                    <Ionicons name={done ? 'checkmark-circle' : 'chevron-forward'} size={22} color="#fff" />
                   </TouchableOpacity>
                 </View>
               );
-            })
-          )
-        ) : dayItems.length === 0 ? (
-          <EmptyState icon="leaf" title="Sin tareas este día" subtitle="Pulsa el + para crear tu primer elemento." />
-        ) : (
-          dayItems.map((h) => {
-            const done = doneIds.has(h.id);
-            const streak = currentStreak(h.id, logs, h.frequency);
-            const log = logs.find((l) => l.habit_id === h.id && l.completed_date === selected);
-            const hasGoal = h.goal != null;
-            const pct = hasGoal ? Math.min(1, (log?.amount ?? 0) / (h.goal || 1)) : done ? 1 : 0;
+            })}
+          </>
+        )}
 
-            return (
-              <View
-                key={h.id}
-                style={[
-                  styles.taskCard,
-                  { backgroundColor: palette.card, borderColor: done ? h.color + '60' : palette.border },
-                ]}
-              >
-                <TouchableOpacity style={styles.taskMain} activeOpacity={0.7} onPress={() => handleToggle(h.id)} onLongPress={() => openEdit(h)}>
-                  <View style={[styles.taskIcon, { backgroundColor: h.color + '22' }]}>
-                    <Ionicons name={(h.icon as any) || 'flash'} size={20} color={h.color} />
-                  </View>
-                  <View style={{ flex: 1 }}>
-                    <Text
-                      style={[
-                        styles.taskTitle,
-                        { color: done ? palette.textAlt : palette.text },
-                        done && { textDecorationLine: 'line-through' },
-                      ]}
-                      numberOfLines={1}
-                    >
-                      {h.title}
-                    </Text>
-                    <Text style={[styles.taskSub, { color: palette.textAlt }]}>
-                      {h.start_time ? `🕐 ${h.start_time} · ` : ''}
-                      {streak > 0 ? `🔥 ${streak} día${streak > 1 ? 's' : ''}` : 'Sin racha'}
-                      {h.category ? ` · ${h.category}` : ''}
-                    </Text>
-                  </View>
-                </TouchableOpacity>
+        {/* --- Tareas (elementos sin hora) --- */}
+        {untimed.length > 0 && (
+          <>
+            <View style={[styles.sectionRow, { marginTop: timed.length > 0 ? 22 : 0 }]}>
+              <Ionicons name="checkbox" size={16} color={palette.accent} />
+              <Text style={[styles.sectionTitle, { color: palette.text }]}>Tareas</Text>
+              <Text style={[styles.sectionCount, { color: palette.textAlt }]}>
+                {untimed.filter((h) => doneIds.has(h.id)).length}/{untimed.length}
+              </Text>
+            </View>
 
-                <TouchableOpacity
-                  onPress={() => handleToggle(h.id)}
-                  style={[
-                    styles.checkBtn,
-                    { backgroundColor: done ? h.color : 'transparent', borderColor: done ? h.color : palette.border },
-                  ]}
+            {untimed.map((h) => {
+              const done = doneIds.has(h.id);
+              const streak = currentStreak(h.id, logs, h.frequency);
+              const log = logs.find((l) => l.habit_id === h.id && l.completed_date === selected);
+              const hasGoal = h.goal != null;
+              const pct = hasGoal ? Math.min(1, (log?.amount ?? 0) / (h.goal || 1)) : done ? 1 : 0;
+
+              return (
+                <View
+                  key={h.id}
+                  style={[styles.taskCard, { backgroundColor: palette.card, borderColor: done ? h.color + '60' : palette.border }]}
                 >
-                  <Ionicons name="checkmark" size={22} color={done ? '#fff' : palette.border} />
-                </TouchableOpacity>
-
-                {hasGoal && (
-                  <View style={styles.goalRow}>
-                    <View style={[styles.barBg, { backgroundColor: palette.input }]}>
-                      <View style={[styles.barFill, { width: `${pct * 100}%`, backgroundColor: h.color }]} />
+                  <TouchableOpacity style={styles.taskMain} activeOpacity={0.7} onPress={() => handleToggle(h.id)} onLongPress={() => openEdit(h)}>
+                    <View style={[styles.taskIcon, { backgroundColor: h.color + '22' }]}>
+                      <Ionicons name={(h.icon as any) || 'flash'} size={20} color={h.color} />
                     </View>
-                    <Text style={[styles.goalText, { color: palette.textAlt }]}>
-                      {log?.amount ?? 0}/{h.goal} {h.goal_unit ?? ''}
-                    </Text>
-                    <TouchableOpacity
-                      style={[styles.plusBtn, { backgroundColor: h.color + '22' }]}
-                      onPress={() => addLogAmount(h.id, (log?.amount ?? 0) + 1, selected)}
-                    >
-                      <Ionicons name="add" size={16} color={h.color} />
-                    </TouchableOpacity>
-                  </View>
-                )}
-              </View>
-            );
-          })
+                    <View style={{ flex: 1 }}>
+                      <Text
+                        style={[styles.taskTitle, { color: done ? palette.textAlt : palette.text }, done && { textDecorationLine: 'line-through' }]}
+                        numberOfLines={1}
+                      >
+                        {h.title}
+                      </Text>
+                      <Text style={[styles.taskSub, { color: palette.textAlt }]}>
+                        {streak > 0 ? `🔥 ${streak} día${streak > 1 ? 's' : ''}` : 'Sin racha'}
+                        {h.category ? ` · ${h.category}` : ''}
+                      </Text>
+                    </View>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    onPress={() => handleToggle(h.id)}
+                    style={[styles.checkBtn, { backgroundColor: done ? h.color : 'transparent', borderColor: done ? h.color : palette.border }]}
+                  >
+                    <Ionicons name="checkmark" size={22} color={done ? '#fff' : palette.border} />
+                  </TouchableOpacity>
+
+                  {hasGoal && (
+                    <View style={styles.goalRow}>
+                      <View style={[styles.barBg, { backgroundColor: palette.input }]}>
+                        <View style={[styles.barFill, { width: `${pct * 100}%`, backgroundColor: h.color }]} />
+                      </View>
+                      <Text style={[styles.goalText, { color: palette.textAlt }]}>
+                        {log?.amount ?? 0}/{h.goal} {h.goal_unit ?? ''}
+                      </Text>
+                      <TouchableOpacity
+                        style={[styles.plusBtn, { backgroundColor: h.color + '22' }]}
+                        onPress={() => addLogAmount(h.id, (log?.amount ?? 0) + 1, selected)}
+                      >
+                        <Ionicons name="add" size={16} color={h.color} />
+                      </TouchableOpacity>
+                    </View>
+                  )}
+                </View>
+              );
+            })}
+          </>
         )}
       </ScrollView>
 
@@ -271,16 +266,29 @@ export default function HomeScreen() {
         visible={editorOpen}
         editing={editing}
         habits={habits}
-        defaultItemType={view === 'agenda' ? 'event' : 'habit'}
+        defaultItemType="habit"
+        error={error}
         onClose={() => setEditorOpen(false)}
         onSave={async (data) => {
-          if (editing) await updateHabit(editing.id, data);
-          else await addHabit(data);
-          setEditorOpen(false);
+          if (editing) {
+            const ok = await updateHabit(editing.id, data);
+            if (ok) {
+              setEditorOpen(false);
+              setNotice('Cambios guardados ✓');
+              setTimeout(() => setNotice(null), 2500);
+            }
+          } else {
+            const created = await addHabit(data);
+            if (created) {
+              setEditorOpen(false);
+              setNotice(`«${created.title}» añadido a tu día ✓`);
+              setTimeout(() => setNotice(null), 2500);
+            }
+          }
         }}
         onDelete={async () => {
-          if (editing) await deleteHabit(editing.id);
-          setEditorOpen(false);
+          const ok = await deleteHabit(editing!.id);
+          if (ok) setEditorOpen(false);
         }}
       />
     </SafeAreaView>
@@ -300,33 +308,29 @@ const styles = StyleSheet.create({
   header: { paddingHorizontal: 20, paddingTop: 24, flexDirection: 'row', alignItems: 'flex-start' },
   headerDate: { fontSize: 13, fontWeight: '600' },
   title: { fontSize: 34, fontWeight: 'bold', marginTop: 2 },
-  progressText: { fontSize: 13, marginTop: 4 },
+  progressRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 10 },
+  progressBg: { flex: 1, height: 8, borderRadius: 4, overflow: 'hidden', maxWidth: 180 },
+  progressFill: { height: '100%', borderRadius: 4 },
+  progressText: { fontSize: 13, fontWeight: '700' },
   addBtn: { width: 50, height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center', marginTop: 6 },
-  weekRow: { flexDirection: 'row', gap: 6, paddingHorizontal: 20, marginTop: 16 },
-  dayCell: {
-    flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 14, borderWidth: 1,
-  },
+  weekRow: { flexDirection: 'row', gap: 6, paddingHorizontal: 20, marginTop: 18 },
+  dayCell: { flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 14, borderWidth: 1 },
   dayLetter: { fontSize: 11, fontWeight: '700' },
   dayNum: { fontSize: 16, fontWeight: 'bold', marginTop: 2 },
   dayDot: { width: 5, height: 5, borderRadius: 3, marginTop: 4 },
-  seg: { flexDirection: 'row', borderRadius: 14, padding: 4, marginHorizontal: 20, marginTop: 16 },
-  segBtn: { flex: 1, paddingVertical: 11, alignItems: 'center', borderRadius: 10, flexDirection: 'row', justifyContent: 'center' },
-  content: { flex: 1, paddingHorizontal: 20, marginTop: 18 },
+  content: { flex: 1, paddingHorizontal: 20, marginTop: 20 },
+  sectionRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 14 },
+  sectionTitle: { fontSize: 19, fontWeight: 'bold', flex: 1 },
+  sectionCount: { fontSize: 13, fontWeight: '700' },
   agendaRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 14 },
   timeCol: { width: 52, paddingRight: 8 },
   timeText: { fontSize: 13, fontWeight: '700' },
   timeEnd: { fontSize: 11, marginTop: 2 },
-  eventCard: {
-    flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12,
-    padding: 16, borderRadius: 16,
-  },
-  eventIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  eventCard: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 16 },
+  eventIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: '#ffffff30' },
   eventTitle: { color: '#fff', fontSize: 16, fontWeight: '700' },
   eventSub: { color: '#ffffffcc', fontSize: 12, marginTop: 3 },
-  taskCard: {
-    borderWidth: 1, borderRadius: 16, padding: 14, marginBottom: 12,
-    flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap',
-  },
+  taskCard: { borderWidth: 1, borderRadius: 16, padding: 14, marginBottom: 12, flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
   taskMain: { flexDirection: 'row', alignItems: 'center', gap: 12, flex: 1, minWidth: 0 },
   taskIcon: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   taskTitle: { fontSize: 16, fontWeight: '600' },
